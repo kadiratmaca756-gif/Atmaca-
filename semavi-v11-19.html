@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>⚶ Semavi Bahis</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap');
+:root{
+  --bg:#07070d;--bg2:#0d0d18;--sf:#10101e;--sf2:#161628;
+  --br:#1e1e35;--br2:#252540;
+  --gold:#c9a84c;--gold2:#e8c97a;--gold3:#f5dfa0;
+  --red:#d94f4f;--red2:#ff7070;
+  --grn:#4fc97a;--grn2:#7fefaa;
+  --blu:#4f89c9;--pur:#9b6fc9;
+  --tx:#d4c9b0;--tx2:#a09070;--mt:#555570;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:var(--bg);color:var(--tx);font-family:'Crimson Pro',serif;font-size:15px;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:
+  radial-gradient(1px 1px at 15% 25%,rgba(255,255,255,.35) 0%,transparent 100%),
+  radial-gradient(1px 1px at 45% 12%,rgba(255,255,255,.25) 0%,transparent 100%),
+  radial-gradient(1px 1px at 72% 48%,rgba(255,255,255,.3) 0%,transparent 100%),
+  radial-gradient(1px 1px at 88% 22%,rgba(255,255,255,.2) 0%,transparent 100%),
+  radial-gradient(2px 2px at 32% 62%,rgba(201,168,76,.25) 0%,transparent 100%),
+  radial-gradient(2px 2px at 78% 38%,rgba(201,168,76,.2) 0%,transparent 100%);
+  pointer-events:none;z-index:0;}
+.nav{position:sticky;top:0;z-index:100;background:rgba(7,7,13,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--br);display:flex;align-items:center;padding:0 10px;height:50px;gap:2px;}
+.nav-logo{font-family:'Cinzel',serif;font-size:11px;color:var(--gold);letter-spacing:2px;font-weight:900;margin-right:auto;white-space:nowrap;}
+.nb{background:none;border:none;color:var(--mt);font-family:'Cinzel',serif;font-size:9px;letter-spacing:1px;padding:6px 7px;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;}
+.nb.active{color:var(--gold);border-bottom-color:var(--gold);}
+.nb:hover{color:var(--tx);}
+.main{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:13px;}
+.page{display:none;}.page.active{display:block;}
+.oracle{background:linear-gradient(135deg,#0d0d20,#141425);border:1px solid var(--br2);border-radius:12px;padding:16px;margin-bottom:13px;position:relative;overflow:hidden;}
+.oracle::before{content:'';position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:radial-gradient(circle,rgba(201,168,76,.1) 0%,transparent 70%);border-radius:50%;}
+.oracle-head{font-family:'Cinzel',serif;font-size:9px;color:var(--mt);letter-spacing:3px;margin-bottom:11px;}
+.oracle-row{display:flex;align-items:center;gap:11px;margin-bottom:13px;}
+.op{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:25px;border:2px solid var(--br2);flex-shrink:0;}
+.op.good{border-color:var(--grn);box-shadow:0 0 18px rgba(79,201,122,.2);}
+.op.bad{border-color:var(--red);box-shadow:0 0 18px rgba(217,79,79,.2);}
+.op.neutral{border-color:var(--gold);box-shadow:0 0 18px rgba(201,168,76,.2);}
+.oracle-txt h2{font-family:'Cinzel',serif;font-size:14px;color:var(--gold2);font-weight:600;}
+.oracle-txt p{font-size:11px;color:var(--tx2);margin-top:3px;line-height:1.4;}
+.pills{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:11px;}
+.pill{padding:3px 8px;border-radius:20px;font-family:'Cinzel',serif;font-size:9px;letter-spacing:1px;}
+.pill.g{background:rgba(79,201,122,.12);color:var(--grn);border:1px solid rgba(79,201,122,.25);}
+.pill.r{background:rgba(217,79,79,.12);color:var(--red2);border:1px solid rgba(217,79,79,.25);}
+.pill.o{background:rgba(201,168,76,.12);color:var(--gold2);border:1px solid rgba(201,168,76,.25);}
+.pill.b{background:rgba(79,137,201,.12);color:var(--blu);border:1px solid rgba(79,137,201,.25);}
+.pill.p{background:rgba(155,111,201,.12);color:var(--pur);border:1px solid rgba(155,111,201,.25);}
+.verdict{border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.5;}
+.verdict.play{background:rgba(79,201,122,.08);border:1px solid rgba(79,201,122,.25);color:var(--grn2);}
+.verdict.wait{background:rgba(217,79,79,.08);border:1px solid rgba(217,79,79,.25);color:var(--red2);}
+.verdict.caution{background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.25);color:var(--gold3);}
+.verdict.voc{background:rgba(155,111,201,.1);border:1px solid rgba(155,111,201,.3);color:var(--pur);}
+.obtn{width:100%;padding:12px;background:linear-gradient(135deg,rgba(201,168,76,.15),rgba(201,168,76,.05));border:1px solid rgba(201,168,76,.35);border-radius:8px;color:var(--gold2);font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;cursor:pointer;transition:all .2s;margin-top:11px;}
+.obtn:hover{background:rgba(201,168,76,.22);}
+.prow{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:13px;}
+.pchip{background:var(--sf);border:1px solid var(--br);border-radius:5px;padding:4px 7px;font-size:11px;display:flex;align-items:center;gap:3px;}
+.pchip .sym{font-size:13px;}.pchip .pos{color:var(--gold);}.pchip .ret{color:var(--red);font-size:9px;}
+.kasa-p{background:linear-gradient(135deg,rgba(201,168,76,.07),rgba(201,168,76,.02));border:1px solid rgba(201,168,76,.18);border-radius:10px;padding:13px;margin-bottom:13px;display:flex;justify-content:space-between;align-items:center;}
+.kasa-amt{font-family:'Cinzel',serif;font-size:21px;color:var(--gold2);font-weight:600;}
+.kasa-sub{font-size:11px;color:var(--mt);margin-top:2px;}
+.kasa-lim{text-align:right;font-size:11px;}
+.kasa-lim span{display:block;font-family:'Cinzel',serif;font-size:14px;color:var(--grn);font-weight:600;}
+.htbl{width:100%;border-collapse:collapse;font-size:11px;}
+.htbl th{font-family:'Cinzel',serif;font-size:9px;color:var(--mt);letter-spacing:1px;padding:5px 6px;border-bottom:1px solid var(--br);text-align:left;}
+.htbl td{padding:5px 6px;border-bottom:1px solid rgba(255,255,255,.03);color:var(--tx2);}
+.htbl tr:last-child td{border:none;}
+.rg{color:var(--grn);font-weight:600;}.rm{color:var(--gold);}.rb{color:var(--red2);font-weight:600;}
+.pbar{background:var(--br);border-radius:3px;height:4px;overflow:hidden;margin-top:2px;}
+.pfill{height:100%;border-radius:3px;transition:width .5s;}
+.st{font-family:'Cinzel',serif;font-size:9px;color:var(--mt);letter-spacing:3px;text-transform:uppercase;margin:16px 0 9px;padding-bottom:5px;border-bottom:1px solid var(--br);}
+.card{background:var(--sf);border:1px solid var(--br);border-radius:9px;margin-bottom:10px;overflow:hidden;}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-bottom:1px solid var(--br);cursor:pointer;}
+.ct{font-family:'Cinzel',serif;font-size:10px;color:var(--gold);letter-spacing:1.5px;text-transform:uppercase;}
+.cb{padding:12px;}
+.fg{margin-bottom:10px;}
+.fl{display:block;font-family:'Cinzel',serif;font-size:9px;color:var(--mt);letter-spacing:2px;margin-bottom:4px;text-transform:uppercase;}
+.fi{width:100%;background:var(--bg2);border:1px solid var(--br2);border-radius:5px;padding:8px 10px;color:var(--tx);font-family:'Crimson Pro',serif;font-size:13px;outline:none;transition:border-color .2s;}
+.fi:focus{border-color:var(--gold);}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.fr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;}
+.fr4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;}
+.ua{border:2px dashed var(--br2);border-radius:8px;padding:20px;text-align:center;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+.ua:hover{border-color:var(--gold);background:rgba(201,168,76,.04);}
+.ua input{position:absolute;inset:0;opacity:0;cursor:pointer;}
+.ua.has{border-color:var(--grn);background:rgba(79,201,122,.04);}
+.ua.loading{border-color:var(--gold);animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.ua .ico{font-size:28px;margin-bottom:6px;}
+.ua p{color:var(--mt);font-size:12px;}
+#photoPreview{max-width:100%;max-height:150px;border-radius:5px;margin-top:6px;display:none;}
+.btn{padding:8px 14px;border-radius:5px;border:none;font-family:'Cinzel',serif;font-size:9px;letter-spacing:1.5px;cursor:pointer;transition:all .2s;text-transform:uppercase;}
+.bp{background:linear-gradient(135deg,rgba(201,168,76,.28),rgba(201,168,76,.12));border:1px solid rgba(201,168,76,.45);color:var(--gold2);}
+.bp:hover{background:rgba(201,168,76,.32);}
+.bs{background:linear-gradient(135deg,rgba(79,201,122,.22),rgba(79,201,122,.08));border:1px solid rgba(79,201,122,.35);color:var(--grn2);}
+.bd{background:linear-gradient(135deg,rgba(217,79,79,.22),rgba(217,79,79,.08));border:1px solid rgba(217,79,79,.35);color:var(--red2);}
+.bfl{width:100%;padding:11px;font-size:10px;}
+.ci{background:var(--sf);border:1px solid var(--br);border-radius:8px;margin-bottom:9px;overflow:hidden;}
+.ci.win{border-left:3px solid var(--grn);}
+.ci.loss{border-left:3px solid var(--red);}
+.ci.pending{border-left:3px solid var(--gold);}
+.cih{display:flex;justify-content:space-between;align-items:center;padding:9px 11px;cursor:pointer;}
+.cm{font-size:13px;color:var(--tx);font-weight:600;}
+.cmt{font-size:10px;color:var(--mt);margin-top:1px;}
+.cbg{font-family:'Cinzel',serif;font-size:9px;letter-spacing:1px;padding:2px 7px;border-radius:3px;}
+.cbg.win{background:rgba(79,201,122,.13);color:var(--grn);}
+.cbg.loss{background:rgba(217,79,79,.13);color:var(--red2);}
+.cbg.pending{background:rgba(201,168,76,.13);color:var(--gold);}
+.cd{display:none;padding:9px 11px;border-top:1px solid var(--br);font-size:12px;}
+.cd.open{display:block;}
+.dr{display:flex;justify-content:space-between;padding:2px 0;border-bottom:1px solid rgba(255,255,255,.03);}
+.dr:last-child{border:none;}
+.dk{color:var(--mt);font-size:11px;}.dv{color:var(--tx);font-size:11px;}
+.asp-box{background:var(--bg2);border-radius:5px;padding:8px;margin-top:6px;}
+.asp-box h4{font-family:'Cinzel',serif;font-size:9px;color:var(--gold);letter-spacing:2px;margin-bottom:4px;}
+.ar{display:flex;align-items:center;gap:5px;padding:2px 0;color:var(--tx2);font-size:11px;}
+.ag{color:var(--grn);}.ab{color:var(--red2);}.an{color:var(--gold);}
+.sg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:13px;}
+.sc{background:var(--sf);border:1px solid var(--br);border-radius:8px;padding:12px;text-align:center;}
+.sn{font-family:'Cinzel',serif;font-size:22px;font-weight:600;display:block;}
+.sl{font-size:9px;color:var(--mt);letter-spacing:1px;margin-top:2px;display:block;}
+.srow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--br);}
+.srow:last-child{border:none;}
+.slbl{font-size:13px;color:var(--tx);}.ssub{font-size:11px;color:var(--mt);margin-top:2px;}
+.tog{width:40px;height:21px;background:var(--br2);border-radius:11px;position:relative;cursor:pointer;transition:background .2s;flex-shrink:0;}
+.tog.on{background:var(--grn);}
+.tog::after{content:'';position:absolute;top:2px;left:2px;width:17px;height:17px;background:white;border-radius:50%;transition:left .2s;}
+.tog.on::after{left:21px;}
+.pc{background:var(--sf);border:1px solid var(--br);border-radius:8px;padding:12px;margin-bottom:10px;}
+.pci{display:flex;align-items:flex-start;gap:7px;padding:4px 0;font-size:11px;border-bottom:1px solid rgba(255,255,255,.03);}
+.pci:last-child{border:none;}
+.cpass{color:var(--grn);}.cfail{color:var(--red2);}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(6px);z-index:200;display:none;align-items:center;justify-content:center;padding:13px;}
+.mo.open{display:flex;}
+.modal{background:var(--sf2);border:1px solid var(--br2);border-radius:11px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid var(--br);}
+.mt2{font-family:'Cinzel',serif;font-size:11px;color:var(--gold);letter-spacing:1px;}
+.mc2{background:none;border:none;color:var(--mt);font-size:18px;cursor:pointer;}
+.mb2{padding:14px;}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--sf2);border:1px solid var(--br2);border-radius:7px;padding:8px 14px;font-family:'Cinzel',serif;font-size:9px;letter-spacing:1px;color:var(--tx);z-index:300;transition:transform .3s;white-space:nowrap;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast.green{border-color:rgba(79,201,122,.5);color:var(--grn);}
+.toast.red{border-color:rgba(217,79,79,.5);color:var(--red2);}
+.empty{text-align:center;padding:32px 18px;color:var(--mt);}
+.empty .ico{font-size:34px;margin-bottom:9px;opacity:.45;}
+.empty p{font-size:12px;}
+.ldots::after{content:'...';animation:ld 1.2s steps(4) infinite;}
+@keyframes ld{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+.sky-panel{background:var(--sf);border:1px solid var(--br);border-radius:9px;padding:12px;margin-bottom:10px;}
+.sky-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;}
+.api-row{display:flex;gap:7px;margin-bottom:10px;}
+.api-row .fi{flex:1;font-size:11px;}
+.sep{height:1px;background:var(--br);margin:10px 0;}
+.badge-grp{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;}
+.badge{padding:2px 7px;border-radius:3px;font-size:10px;font-family:'Cinzel',serif;}
+.badge.g{background:rgba(79,201,122,.13);color:var(--grn);}
+.badge.r{background:rgba(217,79,79,.13);color:var(--red2);}
+.badge.o{background:rgba(201,168,76,.13);color:var(--gold);}
+@media(max-width:480px){.fr3,.fr4{grid-template-columns:1fr 1fr;}}
+
+.min-row{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:6px;margin-bottom:2px;}
+.min-row.now{background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);}
+.min-time{font-family:Cinzel,serif;font-size:11px;color:var(--gold);min-width:38px;}
+.min-ruler{font-size:11px;color:var(--tx2);min-width:60px;}
+.min-bar-wrap{flex:1;height:8px;background:var(--br);border-radius:4px;overflow:hidden;}
+.min-bar{height:100%;border-radius:4px;transition:width .3s;}
+.min-pct{font-family:Cinzel,serif;font-size:11px;min-width:34px;text-align:right;}
+.top7-item{display:flex;align-items:center;gap:8px;padding:8px 6px;border-bottom:1px solid var(--br);}
+.top7-item:last-child{border-bottom:none;}
+.top7-rank{font-family:Cinzel,serif;font-size:10px;color:var(--mt);min-width:16px;}
+.top7-time{font-family:Cinzel,serif;font-size:15px;color:var(--gold2);min-width:46px;font-weight:600;}
+.top7-ruler{font-size:12px;color:var(--tx2);flex:1;}
+.top7-pct{font-family:Cinzel,serif;font-size:18px;font-weight:700;}
+.top7-bar{height:4px;background:var(--br);border-radius:2px;margin-top:3px;}
+.top7-bfill{height:100%;border-radius:2px;}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="nav-logo">⚶ SEMAVİ</div>
+  <button class="nb active" onclick="nav('oracle',this)">ORACLE</button>
+  <button class="nb" onclick="nav('kupon',this)">KUPON</button>
+  <button class="nb" onclick="nav('analiz',this)">ANALİZ</button>
+  <button class="nb" onclick="nav('gokyuzu',this)">GÖK</button>
+  <button class="nb" onclick="nav('ayarlar',this)">AYARLAR</button>
+</nav>
+<div id="toast" class="toast"></div>
+
+<!-- ORACLE -->
+<div id="page-oracle" class="page active main">
+  <div class="oracle">
+    <div class="oracle-head">⚶ ANLIK GÖK ANALİZİ</div>
+    <div class="oracle-row">
+      <div class="op neutral" id="opIcon">⚶</div>
+      <div class="oracle-txt"><h2 id="oTitle">Hesaplanıyor...</h2><p id="oSub">Yükleniyor</p></div>
+    </div>
+    <div class="pills" id="oPills"></div>
+    <div class="verdict" id="oVerdict"></div>
+    <button class="obtn" onclick="refreshOracle()">⟳ ŞU AN OYNAYAYIM MI?</button>
+  </div>
+  <div class="st">GEZEGEN POZİSYONLARI</div>
+  <div class="prow" id="planetRow"></div>
+  <div class="st">KASA DURUMU</div>
+  <div class="kasa-p">
+    <div><div class="kasa-amt" id="kasaDisplay">0 ₺</div><div class="kasa-sub">Mevcut Kasa</div></div>
+    <div class="kasa-lim"><div style="color:var(--mt);font-size:10px">%10 LİMİT</div><span id="kasaLim">0 ₺</span><div style="color:var(--mt);font-size:10px;margin-top:2px">Max Bahis</div></div>
+  </div>
+  <div class="st">🌌 TAM GÖKYÜZÜ ANALİZİ</div>
+  <div id="skyAnalysisPanel" style="background:var(--sf);border:1px solid var(--br2);border-radius:10px;padding:12px;margin-bottom:8px"></div>
+
+  <div class="st">⏱ ÖNÜMÜZDEKİ 60 DAKİKA</div>
+  <div id="liveMinPanel" style="background:var(--sf);border:1px solid var(--br2);border-radius:10px;padding:10px;margin-bottom:8px;overflow:hidden"></div>
+
+  <div class="st">⭐ EN İYİ 7 SAAT (24 SAAT)</div>
+  <div id="top7Panel" style="background:var(--sf);border:1px solid var(--br2);border-radius:10px;padding:10px;margin-bottom:8px"></div>
+
+  <div class="st">🌙 EN İYİ 3 AN — ÖNÜMÜZDEKİ 7 GÜN</div>
+  <div id="top3MonthPanel" style="background:var(--sf);border:1px solid var(--br2);border-radius:10px;padding:12px;margin-bottom:8px">
+    <div style="text-align:center;padding:20px;color:var(--mt);font-size:11px;font-family:Cinzel,serif">Hesaplanıyor... (7 gün)</div>
+  </div>
+
+  <div class="st">SAATLİK KAZANMA OLASILIĞI</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="hourTbl"></table></div></div>
+  <div class="st">PROTOKOL KONTROLÜ</div>
+  <div id="protocolEl" class="pc"></div>
+</div>
+
+<!-- KUPON -->
+<div id="page-kupon" class="page main">
+  <div class="card">
+    <div class="ch" onclick="toggleCard('apiCard','apiArrow')">
+      <div class="ct">📡 API ANAHTARI</div>
+      <span style="color:var(--mt);font-size:10px" id="apiStatus">Ayarlanmamış</span>
+    </div>
+    <div class="cb" id="apiCard" style="display:none">
+      <p style="font-size:12px;color:var(--mt);margin-bottom:8px">Gemini (AQ...) veya Anthropic (sk-ant...) anahtarı.</p>
+      <div class="api-row">
+        <input type="password" id="apiKeyInput" class="fi" placeholder="sk-ant-...">
+        <button class="btn bp" onclick="saveApiKey()">KAYDET</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct">📸 FOTOĞRAFTAN KUPON OKU</div></div>
+    <div class="cb">
+      <div class="ua" id="uploadArea" onclick="document.getElementById('photoInput').click()">
+        <input type="file" id="photoInput" accept="image/*" multiple onchange="handlePhoto(event)">
+        <div class="ico">📷</div>
+        <p>Kupon fotoğrafı yükle</p>
+        <img id="photoPreview">
+      </div>
+      <button id="readBtn" class="btn bp bfl" style="margin-top:9px;display:none" onclick="readCoupon()">🔍 KUPONU OKU</button>
+      <div id="readResult" style="display:none;margin-top:9px"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch" onclick="toggleCard('manCard','manArrow')">
+      <div class="ct">✏️ MANUEL / TAMAMLA</div>
+      <span id="manArrow" style="color:var(--mt)">▾</span>
+    </div>
+    <div class="cb" id="manCard" style="display:none">
+      <!-- TEMEL BİLGİLER -->
+      <div style="font-family:Cinzel,serif;font-size:9px;color:var(--gold);letter-spacing:2px;margin-bottom:8px">TEMEL BİLGİLER</div>
+      <div class="fg"><label class="fl">Maç</label><input type="text" id="m_match" class="fi" placeholder="Takım A — Takım B"></div>
+      <div class="fg"><label class="fl">Lig</label><input type="text" id="m_league" class="fi" placeholder="Lig adı"></div>
+      <div class="fr fg">
+        <div><label class="fl">Seçim</label><input type="text" id="m_pick" class="fi" placeholder="Üst 2.5"></div>
+        <div><label class="fl">Oran</label><input type="number" id="m_odds" class="fi" placeholder="1.85" step="0.01"></div>
+      </div>
+      <div class="fr fg">
+        <div><label class="fl">Miktar (₺)</label><input type="number" id="m_amount" class="fi" placeholder="1000"></div>
+        <div><label class="fl">Bahis Saati</label><input type="time" id="m_time" class="fi"></div>
+      </div>
+      <div class="fr fg">
+        <div><label class="fl">Tarih</label><input type="date" id="m_date" class="fi"></div>
+        <div><label class="fl">Sonuç</label>
+          <select id="m_outcome" class="fi">
+            <option value="pending">Açık</option>
+            <option value="win">Kazandı</option>
+            <option value="loss">Kaybetti</option>
+          </select>
+        </div>
+      </div>
+      <div class="sep"></div>
+      <!-- MAÇ DETAYLARI -->
+      <div style="font-family:Cinzel,serif;font-size:9px;color:var(--gold);letter-spacing:2px;margin-bottom:8px">MAÇ DETAYLARI</div>
+      <div class="fr fg">
+        <div><label class="fl">Bahis Dakikası</label><input type="number" id="m_minute" class="fi" placeholder="0=başlamadan" min="0" max="120"></div>
+        <div><label class="fl">O Anki Skor</label><input type="text" id="m_liveScore" class="fi" placeholder="0-0, 1-0..."></div>
+      </div>
+      <div class="fr fg">
+        <div><label class="fl">1. Devre Skoru</label><input type="text" id="m_ht" class="fi" placeholder="0-1"></div>
+        <div><label class="fl">2. Devre Skoru</label><input type="text" id="m_ft" class="fi" placeholder="2-3"></div>
+      </div>
+      <div class="fr fg">
+        <div><label class="fl">1. Devreden Gol</label><input type="number" id="m_htGoals" class="fi" placeholder="1" min="0"></div>
+        <div><label class="fl">2. Devreden Gol</label><input type="number" id="m_ftGoals" class="fi" placeholder="4" min="0"></div>
+      </div>
+      <div class="fr fg">
+        <div><label class="fl">Toplam Gol</label><input type="number" id="m_totalGoals" class="fi" placeholder="5" min="0"></div>
+        <div><label class="fl">Eşik Farkı</label><input type="number" id="m_threshDiff" class="fi" placeholder="+2 veya -1" step="0.5"></div>
+      </div>
+      <div class="fg"><label class="fl">Seçim Tipi</label>
+        <select id="m_pickType" class="fi">
+          <option value="">Seç</option>
+          <option value="ust_05">Üst 0.5</option>
+          <option value="ust_15">Üst 1.5</option>
+          <option value="ust_25">Üst 2.5</option>
+          <option value="ust_35">Üst 3.5</option>
+          <option value="ust_45">Üst 4.5</option>
+          <option value="ust_55">Üst 5.5</option>
+          <option value="alt_05">Alt 0.5</option>
+          <option value="alt_15">Alt 1.5</option>
+          <option value="alt_25">Alt 2.5</option>
+          <option value="iy_ust_05">1Y Üst 0.5</option>
+          <option value="iy_ust_15">1Y Üst 1.5</option>
+          <option value="iy_ust_25">1Y Üst 2.5</option>
+          <option value="ms1">MS 1</option>
+          <option value="ms2">MS 2</option>
+          <option value="msx">MS X</option>
+          <option value="kgs">KGS</option>
+          <option value="other">Diğer</option>
+        </select>
+      </div>
+      <button class="btn bp bfl" onclick="addManualCoupon()">💾 KAYDET</button>
+    </div>
+  </div>
+  <div class="st">KUPONLAR</div>
+  <div id="couponList"></div>
+</div>
+
+<!-- ANALİZ -->
+<div id="page-analiz" class="page main">
+  <div class="sg">
+    <div class="sc"><span class="sn" id="stW" style="color:var(--grn)">0</span><span class="sl">KAZANÇ</span></div>
+    <div class="sc"><span class="sn" id="stL" style="color:var(--red)">0</span><span class="sl">KAYIP</span></div>
+    <div class="sc"><span class="sn" id="stR" style="color:var(--gold)">0%</span><span class="sl">BAŞARI</span></div>
+    <div class="sc"><span class="sn" id="stN" style="color:var(--blu)">0₺</span><span class="sl">NET K/Z</span></div>
+  </div>
+  <div class="st">GEZEGEN SAATİ</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="planTbl"></table></div></div>
+  <div class="st">AY BURCU</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="moonTbl"></table></div></div>
+  <div class="st">AY ASPEKTİ</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="moonAspTbl"></table></div></div>
+  <div class="st">ASPEKT TİPİ (UYUMLU/GERİLİMLİ)</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="moonAspTypeTbl"></table></div></div>
+  <div class="st">AY ASPEKTİ ORB ARALIĞI</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="moonAspOrbTbl"></table></div></div>
+  <div class="st">JÜPİTER ASPEKTİ</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="jupAspTbl"></table></div></div>
+  <div class="st">JÜPİTER ASPEKTİ ORB</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="jupAspOrbTbl"></table></div></div>
+  <div class="st">SATÜRN ASPEKTİ</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="satAspTbl"></table></div></div>
+  <div class="st">MARS ASPEKTİ</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="marsAspTbl"></table></div></div>
+  <div class="st">DIŞ GEZEGEN ASPEKTİ (Ü/N/P)</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="outerAspTbl"></table></div></div>
+  <div class="st">AY EVİ</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="moonHouseTbl"></table></div></div>
+  <div class="st">JÜPİTER EVİ</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="jupHouseTbl"></table></div></div>
+  <div class="st">GÜNEŞ EVİ</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="sunHouseTbl"></table></div></div>
+  <div class="st">AY DİGNİTY</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="moonDigTbl"></table></div></div>
+  <div class="st">JÜPİTER DİGNİTY</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="jupDigTbl"></table></div></div>
+  <div class="st">GÜNEŞ DİGNİTY</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="sunDigTbl"></table></div></div>
+  <div class="st">ASC YAKINI GEZEGEN</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="ascTbl"></table></div></div>
+  <div class="st">AY FAZI</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="phaseTbl"></table></div></div>
+  <div class="st">VOC (BOŞ AY) DURUMU</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="vocTbl"></table></div></div>
+  <div class="st">RETROGRADE DURUMU</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="retroTbl"></table></div></div>
+  <div class="st">SAAT BLOĞU</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="timeTbl"></table></div></div>
+  <div class="st">GÜNEŞ BURCU</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="sunSignTbl"></table></div></div>
+  <div class="st">LİG BAZLI</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="leagueTbl"></table></div></div>
+  <div class="st">ORAN ARALIĞI</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="oddsTbl"></table></div></div>
+  <div class="st">SEÇİM TİPİ</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="pickTbl"></table></div></div>
+  <div class="st">BAHİS DAKİKASI</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="minTbl"></table></div></div>
+  <div class="st">1. DEVRE GOL</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="htTbl"></table></div></div>
+  <div class="st">2. DEVRE GOL</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="ftGoalsTbl"></table></div></div>
+  <div class="st">TOPLAM GOL</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="totalGoalsTbl"></table></div></div>
+  <div class="st">EŞİK FARKI</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="threshTbl"></table></div></div>
+  <div class="st">KOMBİNE TAM ANALİZ</div>
+  <div class="card"><div class="cb" id="combineAnaliz" style="padding:10px"></div></div>
+  <div class="st">BUGÜN OPTİMAL SAATLER</div>
+  <div id="optHours"></div>
+  <div class="st">KAÇINILACAK SAATLER</div>
+  <div id="avdHours"></div>
+</div>
+
+<!-- GÖK YÜZÜ -->
+<div id="page-gokyuzu" class="page main">
+  <div class="st">ANLIK GÖK HARİTASI</div>
+  <div id="skyMapEl"></div>
+  <div class="st">TÜM ASPEKTLER</div>
+  <div class="card"><div class="cb" style="padding:8px;max-height:280px;overflow-y:auto"><table class="htbl" id="aspTbl"></table></div></div>
+  <div class="st">EV POZİSYONLARI</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="houseTbl"></table></div></div>
+  <div class="st">GEZEGEN DİGNİTY</div>
+  <div class="card"><div class="cb" style="padding:8px"><table class="htbl" id="dignTbl"></table></div></div>
+</div>
+
+<!-- AYARLAR -->
+<div id="page-ayarlar" class="page main">
+  <div class="card">
+    <div class="ch"><div class="ct">📍 KONUM</div></div>
+    <div class="cb">
+      <div class="fr fg">
+        <div><label class="fl">Şehir</label><input type="text" id="s_city" class="fi" placeholder="Sakarya"></div>
+        <div><label class="fl">Timezone</label><input type="number" id="s_tz" class="fi" placeholder="3" step="0.5"></div>
+      </div>
+      <div class="fr fg">
+        <div><label class="fl">Enlem</label><input type="number" id="s_lat" class="fi" placeholder="40.7430" step="0.0001"></div>
+        <div><label class="fl">Boylam</label><input type="number" id="s_lon" class="fi" placeholder="30.3950" step="0.0001"></div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn bp" style="flex:1" onclick="getGPS()">📡 GPS'TEN AL</button>
+        <button class="btn bp" style="flex:1" onclick="saveLocation()">KAYDET</button>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct">💰 BAŞLANGIÇ KASASI</div></div>
+    <div class="cb">
+      <div class="fg"><label class="fl">Kasa (₺)</label><input type="number" id="s_kasa" class="fi" placeholder="10000"></div>
+      <button class="btn bp bfl" onclick="saveKasa()">KASAYI AYARLA</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ct">⚙️ PROTOKOL</div></div>
+    <div class="cb">
+      <div class="srow"><div><div class="slbl">Kasa %10 Uyarısı</div><div class="ssub">Limitin üstünde bahis</div></div><div class="tog on" id="tog_kasa" onclick="toggleSetting('kasa')"></div></div>
+      <div class="srow"><div><div class="slbl">Kombine Engeli</div></div><div class="tog on" id="tog_kombine" onclick="toggleSetting('kombine')"></div></div>
+      <div class="srow"><div><div class="slbl">Aynı Maç Kontrolü</div></div><div class="tog on" id="tog_sameMatch" onclick="toggleSetting('sameMatch')"></div></div>
+      <div class="srow"><div><div class="slbl">Kötü Saat Uyarısı</div></div><div class="tog on" id="tog_badHour" onclick="toggleSetting('badHour')"></div></div>
+      <div class="srow"><div><div class="slbl">VOC Uyarısı</div><div class="ssub">Ay Void of Course</div></div><div class="tog on" id="tog_voc" onclick="toggleSetting('voc')"></div></div>
+    </div>
+  </div>
+  <div class="card"><div class="cb" style="display:flex;flex-direction:column;gap:8px">
+    <button class="btn bd bfl" onclick="clearAll()">🗑️ TÜM VERİLERİ SİL</button>
+    <button class="btn bfl" style="background:rgba(201,168,76,.15);border-color:var(--gold);color:var(--gold);font-size:12px" onclick="resetAndReload()">⟳ SIFIRLA VE YENİDEN YÜKLE (Tüm kuponları yenile)</button>
+  </div></div>
+</div>
+
+<script>
+// ================================================================
+// ASTROLOJI MOTORU
+// ================================================================
+const SIGNS=['Koç','Boğa','İkizler','Yengeç','Aslan','Başak','Terazi','Akrep','Yay','Oğlak','Kova','Balık'];
+const SIGN_SYM=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+const PLANET_SYM={SUN:'☉',MOON:'☽',MERCURY:'☿',VENUS:'♀',MARS:'♂',JUPITER:'♃',SATURN:'♄',URANUS:'⛢',NEPTUNE:'♆',PLUTO:'♇',NORTH_NODE:'☊',SOUTH_NODE:'☋',CHIRON:'⚷',LILITH:'⚸'};
+const PLANET_TR={SUN:'Güneş',MOON:'Ay',MERCURY:'Merkür',VENUS:'Venüs',MARS:'Mars',JUPITER:'Jüpiter',SATURN:'Satürn',URANUS:'Uranüs',NEPTUNE:'Neptün',PLUTO:'Plüton',NORTH_NODE:'K.Düğüm',SOUTH_NODE:'G.Düğüm',CHIRON:'Chiron',LILITH:'Lilith'};
+const CHALDEAN=['Saturn','Sun','Moon','Mars','Mercury','Jupiter','Venus'];
+const DAY_RULERS=['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn'];
+const ASPECTS_DEF=[
+  {name:'Kavuşum',angle:0,orb:8,type:'neutral',sym:'☌',score:0},
+  {name:'Karşıt',angle:180,orb:8,type:'bad',sym:'☍',score:-12},
+  {name:'Kare',angle:90,orb:6,type:'bad',sym:'□',score:-10},
+  {name:'Üçgen',angle:120,orb:6,type:'good',sym:'△',score:10},
+  {name:'Altılı',angle:60,orb:4,type:'good',sym:'⚹',score:7},
+  {name:'Yüzelli',angle:150,orb:3,type:'bad',sym:'⚻',score:-5},
+  {name:'YüzKırkBeş',angle:135,orb:2,type:'bad',sym:'∠',score:-4},
+  {name:'YüzElliBir',angle:72,orb:2,type:'good',sym:'⬠',score:3},
+];
+const SIGN_PROPS={
+  'Koç':{element:'Ateş',quality:'Kardinal',ruler:'Mars'},
+  'Boğa':{element:'Toprak',quality:'Sabit',ruler:'Venüs'},
+  'İkizler':{element:'Hava',quality:'Değişken',ruler:'Merkür'},
+  'Yengeç':{element:'Su',quality:'Kardinal',ruler:'Ay'},
+  'Aslan':{element:'Ateş',quality:'Sabit',ruler:'Güneş'},
+  'Başak':{element:'Toprak',quality:'Değişken',ruler:'Merkür'},
+  'Terazi':{element:'Hava',quality:'Kardinal',ruler:'Venüs'},
+  'Akrep':{element:'Su',quality:'Sabit',ruler:'Mars'},
+  'Yay':{element:'Ateş',quality:'Değişken',ruler:'Jüpiter'},
+  'Oğlak':{element:'Toprak',quality:'Kardinal',ruler:'Satürn'},
+  'Kova':{element:'Hava',quality:'Sabit',ruler:'Satürn'},
+  'Balık':{element:'Su',quality:'Değişken',ruler:'Jüpiter'},
+};
+const PLANET_DIGNITY={
+  SUN:{exalt:'Koç',fall:'Terazi',home:['Aslan'],detriment:['Kova']},
+  MOON:{exalt:'Boğa',fall:'Akrep',home:['Yengeç'],detriment:['Oğlak']},
+  MERCURY:{exalt:'Başak',fall:'Balık',home:['İkizler','Başak'],detriment:['Yay','Balık']},
+  VENUS:{exalt:'Balık',fall:'Başak',home:['Boğa','Terazi'],detriment:['Koç','Akrep']},
+  MARS:{exalt:'Oğlak',fall:'Yengeç',home:['Koç','Akrep'],detriment:['Terazi','Boğa']},
+  JUPITER:{exalt:'Yengeç',fall:'Oğlak',home:['Yay','Balık'],detriment:['İkizler','Başak']},
+  SATURN:{exalt:'Terazi',fall:'Koç',home:['Oğlak','Kova'],detriment:['Yengeç','Aslan']},
+};
+
+function toJD(d){const y=d.getUTCFullYear(),m=d.getUTCMonth()+1,dd=d.getUTCDate(),h=d.getUTCHours()+d.getUTCMinutes()/60+d.getUTCSeconds()/3600;let Y=y,M=m;if(M<=2){Y--;M+=12;}const A=Math.floor(Y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(Y+4716))+Math.floor(30.6001*(M+1))+dd+h/24+B-1524.5;}
+function norm(x){return((x%360)+360)%360;}
+const R=Math.PI/180;
+function sunLon(jd){const n=jd-2451545;const L=norm(280.46646+0.9856474*n);const g=norm(357.52911+0.9856003*n)*R;const C=(1.914602-0.004817*(n/36525))*Math.sin(g)+(0.019993-0.000101*(n/36525))*Math.sin(2*g)+0.000289*Math.sin(3*g);return norm(L+C);}
+function moonLon(jd){const T=(jd-2451545)/36525;let L=norm(218.3164477+481267.88123421*T-0.0015786*T*T);const D=norm(297.8501921+445267.1114034*T),M=norm(357.5291092+35999.0502909*T),Mp=norm(134.9633964+477198.8675055*T),F=norm(93.2720950+483202.0175233*T);L+=6.288774*Math.sin(Mp*R)+1.274027*Math.sin((2*D-Mp)*R)+0.658314*Math.sin(2*D*R)+0.213618*Math.sin(2*Mp*R)-0.185116*Math.sin(M*R)-0.114332*Math.sin(2*F*R)+0.058793*Math.sin((2*D-2*Mp)*R)+0.057066*Math.sin((2*D-M-Mp)*R)+0.053322*Math.sin((2*D+Mp)*R)+0.045758*Math.sin((2*D-M)*R)-0.040923*Math.sin((M-Mp)*R)-0.034720*Math.sin(D*R)-0.030383*Math.sin((M+Mp)*R)+0.015327*Math.sin((2*D-2*F)*R)+0.010980*Math.sin((Mp-2*F)*R)+0.010675*Math.sin((4*D-Mp)*R)+0.010034*Math.sin(3*Mp*R);return norm(L);}
+function moonPhase(jd){const T=(jd-2451545)/36525,D=norm(297.8501921+445267.1114034*T),age=(D/360)*29.53;let name,score;if(age<1.85){name='Yeni Ay';score=-5;}else if(age<7.38){name='Büyüyen Hilal';score=5;}else if(age<11.08){name='İlk Dördün';score=0;}else if(age<14.77){name='Büyüyen Dolunay';score=8;}else if(age<18.46){name='Dolunay';score=10;}else if(age<22.15){name='Küçülen Kamb.';score=5;}else if(age<25.84){name='Son Dördün';score=-3;}else{name='Küçülen Hilal';score=-5;}return{name,age:age.toFixed(1),score};}
+function mercData(jd){const T=(jd-2451545)/36525,L=norm(252.250906+149472.6746358*T),g=norm(357.529+35999.051*T)*R,lm=L*R,corr=6.74*Math.sin(lm-g)+0.5*Math.sin(2*(lm-g)),lon=norm(L+corr),lon2=norm(252.250906+149472.6746358*((jd+1-2451545)/36525)+corr);return{lon,retro:lon2<lon&&Math.abs(lon2-lon)<5};}
+function venData(jd){const T=(jd-2451545)/36525,L=norm(181.979801+58517.8156760*T),g=norm(357.529+35999.051*T)*R,lv=L*R,corr=0.772*Math.sin(2*lv)+0.2*Math.sin(g),lon=norm(L+corr),lon2=norm(181.979801+58517.8156760*((jd+1-2451545)/36525)+corr);return{lon,retro:lon2<lon&&Math.abs(lon2-lon)<3};}
+function marData(jd){const T=(jd-2451545)/36525,L=norm(355.433275+19140.2993313*T),g=norm(19.387+19140.30*T)*R,corr=10.691*Math.sin(g)+0.623*Math.sin(2*g),lon=norm(L+corr),lon2=norm(355.433275+19140.2993313*((jd+1-2451545)/36525)+corr);return{lon,retro:lon2<lon&&Math.abs(lon2-lon)<2};}
+function jupData(jd){const T=(jd-2451545)/36525,L=norm(34.351519+3034.9056606*T),g=norm(19.895+1222.114*T)*R,corr=5.55*Math.sin(g)+0.168*Math.sin(2*g),lon=norm(L+corr),lon2=norm(34.351519+3034.9056606*((jd+1-2451545)/36525)+corr);return{lon,retro:lon2<lon&&Math.abs(lon2-lon)<1};}
+function satData(jd){const T=(jd-2451545)/36525,L=norm(50.077444+1222.1138488*T),g=norm(316.967+1222.114*T)*R,corr=6.25*Math.sin(g)+0.623*Math.sin(2*g),lon=norm(L+corr),lon2=norm(50.077444+1222.1138488*((jd+1-2451545)/36525)+corr);return{lon,retro:lon2<lon&&Math.abs(lon2-lon)<1};}
+function uraData(jd){const T=(jd-2451545)/36525,L=norm(313.238+428.48*T),lon2=norm(313.238+428.48*((jd+1-2451545)/36525));return{lon:norm(L),retro:lon2<norm(L)};}
+function nepData(jd){const T=(jd-2451545)/36525,L=norm(304.348+218.46*T),lon2=norm(304.348+218.46*((jd+1-2451545)/36525));return{lon:norm(L),retro:lon2<norm(L)};}
+function pluData(jd){const T=(jd-2451545)/36525,L=norm(238.929+144.96*T),lon2=norm(238.929+144.96*((jd+1-2451545)/36525));return{lon:norm(L),retro:lon2<norm(L)};}
+function northNode(jd){const T=(jd-2451545)/36525;return{lon:norm(125.0445479-1934.1362608*T+0.0020762*T*T),retro:true};}
+function chiron(jd){const T=(jd-2451545)/36525;return{lon:norm(209.67+50.077*T),retro:false};}
+function lilith(jd){const T=(jd-2451545)/36525;return{lon:norm(83.3532+(T*365.25*40.6602/365.25)),retro:false};}
+function obliquity(T){return 23.439291111-0.013004167*T-0.000000164*T*T;}
+function GMST(jd){const T=(jd-2451545)/36525;return norm(280.46061837+360.98564736629*(jd-2451545)+0.000387933*T*T);}
+function calcASC(jd,lat,lon){const T=(jd-2451545)/36525,eps=obliquity(T)*R,LST=norm(GMST(jd)+lon),lstR=LST*R,latR=lat*R,asc=Math.atan2(Math.cos(lstR),-(Math.sin(lstR)*Math.cos(eps)+Math.tan(latR)*Math.sin(eps)));return norm(asc/R);}
+function calcMC(jd,lon){const T=(jd-2451545)/36525,eps=obliquity(T)*R,LST=norm(GMST(jd)+lon)*R,mc=Math.atan2(Math.sin(LST),Math.cos(LST)*Math.cos(eps));return norm(mc/R);}
+function calcHouses(jd,lat,lon){const asc=calcASC(jd,lat,lon),mc=calcMC(jd,lon),cusps=[];for(let i=0;i<12;i++)cusps.push(norm(asc+i*30));cusps[9]=mc;cusps[3]=norm(mc+180);return{cusps,asc,mc};}
+function getAllPlanets(date){const jd=toJD(date),slon=sunLon(jd),mlon=moonLon(jd),merc=mercData(jd),ven=venData(jd),mar=marData(jd),jup=jupData(jd),sat=satData(jd),ura=uraData(jd),nep=nepData(jd),plu=pluData(jd),nn=northNode(jd),ch=chiron(jd),li=lilith(jd);return{SUN:{lon:slon,retro:false},MOON:{lon:mlon,retro:false},MERCURY:{lon:merc.lon,retro:merc.retro},VENUS:{lon:ven.lon,retro:ven.retro},MARS:{lon:mar.lon,retro:mar.retro},JUPITER:{lon:jup.lon,retro:jup.retro},SATURN:{lon:sat.lon,retro:sat.retro},URANUS:{lon:ura.lon,retro:ura.retro},NEPTUNE:{lon:nep.lon,retro:nep.retro},PLUTO:{lon:plu.lon,retro:plu.retro},NORTH_NODE:{lon:nn.lon,retro:true},SOUTH_NODE:{lon:norm(nn.lon+180),retro:true},CHIRON:{lon:ch.lon,retro:false},LILITH:{lon:li.lon,retro:false}};}
+function lonToSign(lon){const i=Math.floor(lon/30);return{sign:SIGNS[i],signIdx:i,deg:(lon%30).toFixed(2),symbol:SIGN_SYM[i]};}
+function getPlanetHouse(lon,cusps){for(let i=0;i<12;i++){const next=cusps[(i+1)%12],cur=cusps[i];if(cur<=next){if(lon>=cur&&lon<next)return i+1;}else{if(lon>=cur||lon<next)return i+1;}}return 1;}
+function getAspects(planets){const keys=Object.keys(planets),results=[];for(let i=0;i<keys.length;i++){for(let j=i+1;j<keys.length;j++){let diff=Math.abs(planets[keys[i]].lon-planets[keys[j]].lon);if(diff>180)diff=360-diff;for(const asp of ASPECTS_DEF){const orb=Math.abs(diff-asp.angle);if(orb<=asp.orb)results.push({p1:keys[i],p2:keys[j],name:asp.name,sym:asp.sym,type:asp.type,orb:orb.toFixed(1),score:asp.score,applying:orb<1.5});}}}return results;}
+function getMoonAspects(planets){return getAspects(planets).filter(a=>a.p1==='MOON'||a.p2==='MOON');}
+function isVOC(planets){const moonLonNow=planets.MOON.lon,moonSignNow=Math.floor(moonLonNow/30);for(let h=0;h<72;h++){const fd=new Date(Date.now()+h*3600000),fp=getAllPlanets(fd);if(Math.floor(fp.MOON.lon/30)!==moonSignNow){return{voc:false,nextSign:SIGNS[Math.floor(fp.MOON.lon/30)]};}const fa=getAspects(fp).filter(a=>a.p1==='MOON'||a.p2==='MOON');if(fa.length>0)return{voc:false};}return{voc:true};}
+function getSunriseSunset(date,lat,lon,tz){const jd=toJD(new Date(date.getFullYear(),date.getMonth(),date.getDate(),12-tz));const sLon=sunLon(jd)*R,decl=Math.asin(Math.sin(23.4397*R)*Math.sin(sLon)),latR=lat*R;const cosH=(-Math.sin(-0.833*R)-Math.sin(latR)*Math.sin(decl))/(Math.cos(latR)*Math.cos(decl));if(Math.abs(cosH)>1)return{sunrise:6,sunset:20};const H=Math.acos(cosH)/R,eqTime=(lon/15-tz);return{sunrise:12-H/15+eqTime,sunset:12+H/15+eqTime};}
+function getChaldeanHour(date,lat,lon,tz){const {sunrise,sunset}=getSunriseSunset(date,lat,lon,tz),nowH=date.getHours()+date.getMinutes()/60,dw=date.getDay(),drIdx=CHALDEAN.findIndex(p=>p.toLowerCase()===DAY_RULERS[dw].toLowerCase());let hourNum;const dayLen=(sunset-sunrise)/12,nightLen=(24-(sunset-sunrise))/12;if(nowH>=sunrise&&nowH<sunset){hourNum=Math.floor((nowH-sunrise)/dayLen);}else if(nowH>=sunset){hourNum=12+Math.floor((nowH-sunset)/nightLen);}else{hourNum=12+Math.floor((nowH-(sunset-24))/nightLen);}hourNum=Math.max(0,Math.min(23,hourNum));return{ruler:CHALDEAN[(drIdx+hourNum)%7],hourNum,sunrise:sunrise.toFixed(2),sunset:sunset.toFixed(2)};}
+function getPlanetDignity(pKey,lon){const sign=lonToSign(lon).sign,d=PLANET_DIGNITY[pKey];if(!d)return{status:'Normal',score:0};if(d.home.includes(sign))return{status:'Ev',score:15};if(d.exalt===sign)return{status:'Yükseltme',score:12};if(d.detriment.includes(sign))return{status:'Sürgün',score:-10};if(d.fall===sign)return{status:'Düşüş',score:-8};return{status:'Normal',score:0};}
+
+function calcWinScore(date,lat,lon,tz,coupons,PQ){
+  const jd=toJD(date),planets=getAllPlanets(date),houses=calcHouses(jd,lat,lon);
+  const moonAspects=getMoonAspects(planets),aspects=getAspects(planets);
+  const chHour=getChaldeanHour(date,lat,lon,tz),moonSign=lonToSign(planets.MOON.lon);
+  const phase=moonPhase(jd),voc=isVOC(planets);
+  const moonHouse=getPlanetHouse(planets.MOON.lon,houses.cusps);
+  const jupHouse=getPlanetHouse(planets.JUPITER.lon,houses.cusps);
+  const ruler=chHour.ruler;
+  let score=PQ[ruler]?PQ[ruler].score:50;
+  let asp=0;
+  for(const a of moonAspects){
+    const other=a.p1==='MOON'?a.p2:a.p1;
+    const of_=1-(parseFloat(a.orb)/8);
+    let s=a.score*of_;
+    if(other==='JUPITER')s*=1.5;
+    if(other==='SATURN'||other==='MARS')s*=1.3;
+    asp+=s;
+  }
+  if(voc.voc)asp-=20;
+  asp+=phase.score;
+  const mhb={1:5,5:8,9:5,7:3,10:3,4:-3,8:-8,12:-10,6:-5};
+  asp+=(mhb[moonHouse]||0);
+  const jhb={1:10,2:8,5:10,9:8,11:5,6:-5,8:-3,12:-5};
+  asp+=(jhb[jupHouse]||0);
+  const moonDig=getPlanetDignity('MOON',planets.MOON.lon);
+  asp+=moonDig.score;
+  if(planets.MERCURY.retro)asp-=3;
+  if(planets.SATURN.retro)asp-=5;
+  if(planets.MARS.retro)asp-=4;
+  if(planets.JUPITER.retro)asp-=3;
+  const h=date.getHours();
+  if(h>=13&&h<=16)asp+=8;
+  if(h>=20||h<=7)asp-=5;
+  const rHist=coupons.filter(c=>c.hourRuler===ruler&&c.outcome!=='pending');
+  if(rHist.length>=3){const w=rHist.filter(c=>c.outcome==='win').length;score=score*0.35+(w/rHist.length*100)*0.65;}
+  // Oran örüntüsü katkısı
+  const oddsHistory=coupons.filter(c=>c.odds&&c.outcome!=='pending');
+  if(oddsHistory.length>=5){
+    const dateOdds=date.getHours()>=0?1:1; // placeholder, future use
+  }
+  // Gökyüzü benzerlik analizi
+  const currentSky={planets:Object.fromEntries(Object.entries(planets).map(([k,v])=>{const s=lonToSign(v.lon);return[k,{lon:parseFloat(v.lon.toFixed(4)),sign:s.sign,signIdx:s.signIdx,deg:parseFloat(s.deg),retro:v.retro}];})),
+    aspects,moonAspects,moonSign:moonSign.sign,moonPhase:phase.name,hourRuler:ruler,
+    moonHouse,jupHouse,moonDig:moonDig.status,voc:voc.voc,retroList:Object.entries(planets).filter(([k,v])=>v.retro).map(([k])=>k)};
+  const skyAnalysis=calcSkyBasedScore(currentSky,coupons);
+  if(skyAnalysis&&skyAnalysis.count>=3){
+    // Gökyüzü benzerliğini skora dahil et (%40 ağırlık)
+    score=score*0.6+skyAnalysis.winRate*0.4;
+  }
+  const finalScore=Math.max(5,Math.min(95,Math.round(score+asp)));
+  return{score:finalScore,ruler,planets,houses,aspects,moonAspects,moonSign,phase,voc,moonHouse,jupHouse,moonDig,
+    retroList:Object.entries(planets).filter(([k,v])=>v.retro).map(([k])=>k),
+    chHour,currentSky,skyAnalysis};
+}
+
+// ================================================================
+// TAM GÖKYÜZÜ BENZERLİK ANALİZİ
+// ================================================================
+function calcSkySimilarity(sky1, sky2){
+  if(!sky1||!sky2||!sky1.planets||!sky2.planets) return 0;
+  let score=0, total=0;
+
+  // 1. Gezegen burç eşleşmesi (her gezegen için)
+  const planets=['SUN','MOON','MERCURY','VENUS','MARS','JUPITER','SATURN'];
+  for(const p of planets){
+    if(sky1.planets[p]&&sky2.planets[p]){
+      const diff=Math.abs(sky1.planets[p].lon-sky2.planets[p].lon);
+      const minDiff=Math.min(diff,360-diff);
+      // Aynı burçta: tam puan, 30° içinde: kısmi
+      if(sky1.planets[p].sign===sky2.planets[p].sign) score+=10;
+      else if(minDiff<30) score+=5;
+      // Derece yakınlığı (10° içinde)
+      if(minDiff<10) score+=5;
+      total+=15;
+    }
+  }
+
+  // 2. Ay burcu eşleşmesi (en önemli)
+  if(sky1.moonSign===sky2.moonSign){score+=20;total+=20;}
+  else total+=20;
+
+  // 3. Gezegen saati eşleşmesi
+  if(sky1.hourRuler===sky2.hourRuler){score+=15;total+=15;}
+  else total+=15;
+
+  // 4. Ay fazı benzerliği
+  if(sky1.moonPhase===sky2.moonPhase){score+=10;total+=10;}
+  else total+=10;
+
+  // 5. Aspekt örüntüsü benzerliği
+  if(sky1.aspects&&sky2.aspects){
+    const asp1=new Set(sky1.aspects.map(a=>`${a.p1}-${a.p2}-${a.name}`));
+    const asp2=new Set(sky2.aspects.map(a=>`${a.p1}-${a.p2}-${a.name}`));
+    let matches=0;
+    for(const a of asp1) if(asp2.has(a)) matches++;
+    const unionSize=new Set([...asp1,...asp2]).size;
+    if(unionSize>0) score+=(matches/unionSize)*15;
+    total+=15;
+  }
+
+  // 6. Retro durumu
+  const r1=new Set(sky1.retroList||[]);
+  const r2=new Set(sky2.retroList||[]);
+  const rMatch=[...r1].filter(x=>r2.has(x)).length;
+  const rTotal=new Set([...r1,...r2]).size;
+  if(rTotal===0){score+=5;total+=5;}
+  else{score+=(rMatch/rTotal)*5;total+=5;}
+
+  // 7. VOC durumu
+  if(sky1.voc===sky2.voc){score+=5;total+=5;}
+  else total+=5;
+
+  return total>0?Math.round(score/total*100):0;
+}
+
+function findSimilarCoupons(currentSky, coupons, minSimilarity=60){
+  const settled=coupons.filter(c=>(c.outcome==='win'||c.outcome==='loss')&&c.sky);
+  return settled.map(c=>{
+    const sim=calcSkySimilarity(currentSky,c.sky);
+    return{...c,similarity:sim};
+  }).filter(c=>c.similarity>=minSimilarity).sort((a,b)=>b.similarity-a.similarity);
+}
+
+function calcSkyBasedScore(currentSky, coupons){
+  const similar=findSimilarCoupons(currentSky,coupons,50);
+  if(similar.length<2) return null;
+  const wins=similar.filter(c=>c.outcome==='win').length;
+  const winRate=Math.round(wins/similar.length*100);
+  const avgSim=Math.round(similar.reduce((s,c)=>s+c.similarity,0)/similar.length);
+  return{winRate,count:similar.length,avgSimilarity:avgSim,wins,losses:similar.length-wins,topMatches:similar.slice(0,5)};
+}
+
+function calcHourlyProbs(date,lat,lon,tz,coupons,PQ){
+  const results=[],base=new Date(date);base.setMinutes(0,0,0);
+  for(let h=8;h<=23;h++){const d=new Date(base);d.setHours(h);const r=calcWinScore(d,lat,lon,tz,coupons,PQ);results.push({hour:h,...r});}
+  return results;
+}
+
+// ================================================================
+// APP STATE
+// ================================================================
+let state={coupons:[],kasa:0,apiKey:'',settings:{kasa:true,kombine:true,sameMatch:true,badHour:true,voc:true},location:{city:'Sakarya',lat:40.7430,lon:30.3950,tz:3}};
+let PQ={Jupiter:{score:70},Sun:{score:65},Venus:{score:68},Mercury:{score:55},Moon:{score:50},Mars:{score:35},Saturn:{score:25}};
+
+function loadState(){try{const s=localStorage.getItem('semavi_v3');if(s){const p=JSON.parse(s);state={...state,...p};}}catch(e){}}
+function saveState(){try{localStorage.setItem('semavi_v3',JSON.stringify(state));}catch(e){}}
+
+function nav(page,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  if(btn)btn.classList.add('active');
+  if(page==='oracle')refreshOracle();
+  if(page==='analiz')refreshAnaliz();
+  if(page==='kupon')refreshCouponList();
+  if(page==='gokyuzu')refreshSkyMap();
+  if(page==='ayarlar')loadSettings();
+}
+
+
+// ================================================================
+// LIVE MINUTE PANEL & TOP7
+// ================================================================
+
+function renderTop3MonthPanel(){
+  const el=document.getElementById('top3MonthPanel');
+  if(!el)return;
+  el.innerHTML='<div style="text-align:center;padding:16px;color:var(--mt);font-size:11px;font-family:Cinzel,serif"><span style="display:inline-block;width:14px;height:14px;border:2px solid #333;border-top-color:var(--gold);border-radius:50%;animation:spin 0.8s linear infinite;vertical-align:middle;margin-right:6px"></span>7 günlük analiz yapılıyor...</div>';
+
+  // Async hesaplama - UI donmasın
+  setTimeout(()=>{
+    const s=state;
+    if(!s)return;
+    const {lat,lon,tz}=s.location;
+    const now=new Date();
+    const PQ2=buildPQ(s.coupons);
+    const rSym={Saturn:'♄',Sun:'☉',Moon:'☽',Mars:'♂',Mercury:'☿',Jupiter:'♃',Venus:'♀'};
+
+    const candidates=[];
+
+    // 7 gün × her saat başı + her saatin 0,15,30,45. dakikası = 7×24×4 = 672 hesaplama
+    for(let day=0;day<7;day++){
+      for(let hour=0;hour<24;hour++){
+        for(let min of [0,15,30,45]){
+          const d=new Date(now.getTime()+(day*86400+hour*3600+min*60)*1000);
+          d.setSeconds(0,0);
+          const res=calcWinScore(d,lat,lon,tz,s.coupons,PQ2);
+          candidates.push({date:d,score:res.score,ruler:res.ruler,day,hour,min,
+            moonSign:res.moonSign?res.moonSign.sign:'',
+            moonPhase:res.phase?res.phase.name:'',
+            moonHouse:res.moonHouse,
+            jupHouse:res.jupHouse,
+            voc:res.voc?res.voc.voc:false,
+            retroList:res.retroList||[],
+            moonAspects:res.moonAspects||[],
+            aspects:res.aspects||[],
+            moonDig:res.moonDig?res.moonDig.status:'',
+            skyAnalysis:res.skyAnalysis,
+          });
+        }
+      }
+    }
+
+    // En yüksek 3, birbirinden en az 3 gün uzak
+    const sorted=[...candidates].sort((a,b)=>b.score-a.score);
+    const top3=[];
+    for(const item of sorted){
+      if(top3.length>=3)break;
+      const farEnough=top3.every(t=>Math.abs(t.day-item.day)>=3);
+      if(farEnough)top3.push(item);
+    }
+
+    const dayNames=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'];
+    const months=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+    const medals=['🥇','🥈','🥉'];
+
+    let html='<div style="display:flex;flex-direction:column;gap:10px">';
+    top3.forEach((item,i)=>{
+      const sc=item.score;
+      const col=sc>=70?'var(--grn)':sc>=55?'var(--gold)':'var(--red)';
+      const d=item.date;
+      const dayName=dayNames[d.getDay()];
+      const dateStr=`${d.getDate()} ${months[d.getMonth()]}`;
+      const timeStr=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+      const daysFromNow=item.day===0?'Bugün':item.day===1?'Yarın':`${item.day} gün sonra`;
+
+      // Kombinasyon açıklaması
+      const kombs=[];
+      kombs.push(`${rSym[item.ruler]||'★'} ${item.ruler} Saati`);
+      if(item.moonSign) kombs.push(`☽ Ay ${item.moonSign}`);
+      if(item.moonPhase) kombs.push(item.moonPhase);
+      if(item.moonDig&&item.moonDig!=='Normal') kombs.push(`Ay ${item.moonDig}`);
+      if(item.voc) kombs.push('⚠ VOC');
+      if(item.moonHouse) kombs.push(`Ay ${item.moonHouse}.Ev`);
+      if(item.jupHouse) kombs.push(`♃ ${item.jupHouse}.Ev`);
+      if(item.retroList&&item.retroList.length>0){
+        const rNames={MERCURY:'Merkür',SATURN:'Satürn',MARS:'Mars',JUPITER:'Jüpiter',VENUS:'Venüs'};
+        kombs.push(item.retroList.filter(p=>['MERCURY','SATURN','MARS','JUPITER'].includes(p)).map(p=>(rNames[p]||p)+' R').join(' '));
+      }
+      // En güçlü Ay aspekti
+      if(item.moonAspects&&item.moonAspects.length>0){
+        const best=item.moonAspects.sort((a,b)=>Math.abs(b.score)-Math.abs(a.score))[0];
+        const pName={JUPITER:'Jüpiter',SATURN:'Satürn',VENUS:'Venüs',MARS:'Mars',SUN:'Güneş',MERCURY:'Merkür',PLUTO:'Plüton',URANUS:'Uranüs',NEPTUNE:'Neptün'};
+        const other=best.p1==='MOON'?best.p2:best.p1;
+        kombs.push(`☽${best.sym}${pName[other]||other}`);
+      }
+      // Benzer gökyüzü verisi
+      let simStr='';
+      if(item.skyAnalysis&&item.skyAnalysis.count>=2){
+        const sa=item.skyAnalysis;
+        const sc2=sa.winRate>=65?'var(--grn)':sa.winRate>=45?'var(--gold)':'var(--red)';
+        simStr=`<div style="margin-top:6px;padding:5px 8px;background:rgba(0,0,0,0.2);border-radius:5px;font-size:10px;color:var(--mt)">
+          📊 Benzer gökyüzü: <strong style="color:${sc2}">${sa.winRate}%</strong> kazanma · ${sa.count} maç (ort.benzerlik ${sa.avgSimilarity}%)
+        </div>`;
+      }
+      const kombStr=kombs.filter(Boolean).join(' · ');
+
+      html+=`<div style="background:rgba(201,168,76,0.05);border:1px solid ${col}33;border-left:3px solid ${col};border-radius:8px;padding:12px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:22px">${medals[i]}</span>
+          <div style="flex:1">
+            <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap">
+              <span style="font-family:Cinzel,serif;font-size:18px;font-weight:700;color:${col}">${timeStr}</span>
+              <span style="font-family:Cinzel,serif;font-size:13px;color:var(--gold)">${dayName} ${dateStr}</span>
+              <span style="font-size:10px;color:var(--mt)">(${daysFromNow})</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
+              <div style="flex:1;height:4px;background:var(--br);border-radius:2px">
+                <div style="width:${sc}%;height:100%;background:${col};border-radius:2px"></div>
+              </div>
+              <span style="font-family:Cinzel,serif;font-size:16px;font-weight:700;color:${col}">${sc}%</span>
+            </div>
+            <div style="margin-top:6px;font-size:10px;color:var(--gold);line-height:1.6">
+              ${kombStr}
+            </div>
+            ${simStr}
+          </div>
+        </div>
+      </div>`;
+    });
+    html+='</div>';
+    html+=`<div style="margin-top:8px;font-size:9px;color:var(--mt);font-family:Cinzel,serif;text-align:right">15dk hassasiyetle tarandı · ${candidates.length} nokta · 7 gün</div>`;
+
+    el.innerHTML=html;
+  }, 100);
+}
+
+function renderSkyAnalysisPanel(res){
+  const el=document.getElementById('skyAnalysisPanel');
+  if(!el)return;
+  const sky=res.currentSky;
+  const analysis=res.skyAnalysis;
+  const rSym={Saturn:'♄',Sun:'☉',Moon:'☽',Mars:'♂',Mercury:'☿',Jupiter:'♃',Venus:'♀',URANUS:'⛢',NEPTUNE:'♆',PLUTO:'♇'};
+  const pKeys=['SUN','MOON','MERCURY','VENUS','MARS','JUPITER','SATURN','URANUS','NEPTUNE','PLUTO'];
+
+  // Gezegen pozisyonları tablosu
+  let planetRows='';
+  for(const k of pKeys){
+    const p=sky.planets[k];
+    if(!p)continue;
+    const sym=PLANET_SYM[k]||'★';
+    const retroStr=p.retro?'<span style="color:var(--red);font-size:10px"> R</span>':'';
+    const deg=parseFloat(p.deg).toFixed(1);
+    planetRows+=`<tr>
+      <td style="color:var(--gold)">${sym} ${PLANET_TR[k]||k}${retroStr}</td>
+      <td>${p.sign} ${deg}°</td>
+    </tr>`;
+  }
+
+  // Aspekt listesi (tüm aspektler)
+  let aspRows='';
+  if(res.aspects&&res.aspects.length>0){
+    const top=res.aspects.slice(0,12);
+    for(const a of top){
+      const c=a.type==='good'?'var(--grn)':a.type==='bad'?'var(--red)':'var(--mt)';
+      aspRows+=`<div style="display:flex;gap:6px;padding:3px 0;border-bottom:1px solid var(--br);font-size:11px">
+        <span style="color:var(--gold);min-width:20px">${a.sym}</span>
+        <span style="flex:1">${PLANET_TR[a.p1]||a.p1} — ${PLANET_TR[a.p2]||a.p2}</span>
+        <span style="color:${c}">${a.name}</span>
+        <span style="color:var(--mt)">${a.orb}°</span>
+      </div>`;
+    }
+  }
+
+  // Benzer gökyüzü analizi
+  let simHtml='';
+  if(analysis&&analysis.count>=2){
+    const col=analysis.winRate>=65?'var(--grn)':analysis.winRate>=45?'var(--gold)':'var(--red)';
+    simHtml=`<div style="background:rgba(201,168,76,.07);border:1px solid var(--br2);border-radius:8px;padding:10px;margin-top:10px">
+      <div style="font-family:Cinzel,serif;font-size:10px;letter-spacing:1px;color:var(--gold);margin-bottom:8px">BENZER GÖKYÜZLERİ (${analysis.count} maç)</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <div style="text-align:center"><div style="font-size:24px;font-weight:700;color:${col}">${analysis.winRate}%</div><div style="font-size:9px;color:var(--mt)">KAZANMA</div></div>
+        <div style="text-align:center"><div style="font-size:24px;font-weight:700;color:var(--grn)">${analysis.wins}</div><div style="font-size:9px;color:var(--mt)">KAZANÇ</div></div>
+        <div style="text-align:center"><div style="font-size:24px;font-weight:700;color:var(--red)">${analysis.losses}</div><div style="font-size:9px;color:var(--mt)">KAYIP</div></div>
+        <div style="text-align:center"><div style="font-size:24px;font-weight:700;color:var(--silver)">${analysis.avgSimilarity}%</div><div style="font-size:9px;color:var(--mt)">ORT.BENZERLİK</div></div>
+      </div>
+      ${analysis.topMatches?`<div style="margin-top:8px;font-size:10px;color:var(--mt)">En benzer: ${analysis.topMatches.slice(0,3).map(c=>`${c.match} (${c.similarity}%)`).join(' · ')}</div>`:''}
+    </div>`;
+  } else {
+    simHtml='<div style="font-size:11px;color:var(--mt);margin-top:8px">Benzer gökyüzü verisi için daha fazla kupon gerekli (min. 2)</div>';
+  }
+
+  el.innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+      <div>
+        <div style="font-family:Cinzel,serif;font-size:9px;letter-spacing:1px;color:var(--gold);margin-bottom:6px">GEZEGENLER</div>
+        <table style="width:100%;font-size:11px;border-collapse:collapse">${planetRows}</table>
+      </div>
+      <div>
+        <div style="font-family:Cinzel,serif;font-size:9px;letter-spacing:1px;color:var(--gold);margin-bottom:6px">DURUM</div>
+        <div style="font-size:11px;display:flex;flex-direction:column;gap:4px">
+          <div>☽ Ay: <strong style="color:var(--gold)">${sky.moonSign} ${parseFloat(res.moonSign.deg||0).toFixed(1)}°</strong></div>
+          <div>Faz: <strong>${sky.moonPhase}</strong></div>
+          <div>Saat: <strong style="color:var(--gold)">${rSym[sky.hourRuler]||''} ${sky.hourRuler}</strong></div>
+          <div>VOC: <strong style="color:${sky.voc?'var(--red)':'var(--grn)'}">${sky.voc?'EVET':'HAYIR'}</strong></div>
+          <div>Ay Evi: <strong>${sky.moonHouse}</strong></div>
+          <div>Jüpiter Evi: <strong>${sky.jupHouse}</strong></div>
+          ${sky.retroList&&sky.retroList.length>0?`<div style="color:var(--red);font-size:10px">Retro: ${sky.retroList.map(p=>PLANET_TR[p]||p).join(', ')}</div>`:''}
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="font-family:Cinzel,serif;font-size:9px;letter-spacing:1px;color:var(--gold);margin-bottom:6px">ASPEKTLER (${res.aspects?res.aspects.length:0})</div>
+      <div style="max-height:160px;overflow-y:auto">${aspRows||'<div style="font-size:11px;color:var(--mt)">Aspekt yok</div>'}</div>
+    </div>
+    ${simHtml}
+  `;
+}
+
+function renderLiveMinPanel(){
+  const el=document.getElementById('liveMinPanel');
+  if(!el)return;
+  const s=state;
+  if(!s)return;
+  const {lat,lon,tz}=s.location;
+  const now=new Date();
+  const PQ2=buildPQ(s.coupons);
+
+  // 60 dakika veri topla
+  const data=[];
+  for(let m=0;m<60;m++){
+    const d=new Date(now.getTime()+m*60000);
+    d.setSeconds(0,0);
+    const res=calcWinScore(d,lat,lon,tz,s.coupons,PQ2);
+    const hh=String(d.getHours()).padStart(2,'0');
+    const mm=String(d.getMinutes()).padStart(2,'0');
+    data.push({m,sc:res.score,ruler:res.ruler,label:`${hh}:${mm}`});
+  }
+
+  const W=el.clientWidth||340;
+  const H=110;
+  const pad={l:32,r:8,t:10,b:22};
+  const cw=W-pad.l-pad.r;
+  const ch=H-pad.t-pad.b;
+  const minSc=Math.max(0,Math.min(...data.map(d=>d.sc))-5);
+  const maxSc=Math.min(100,Math.max(...data.map(d=>d.sc))+5);
+  const range=maxSc-minSc||1;
+
+  // SVG path
+  const pts=data.map((d,i)=>{
+    const x=pad.l+i*(cw/59);
+    const y=pad.t+ch-(d.sc-minSc)/range*ch;
+    return`${x.toFixed(1)},${y.toFixed(1)}`;
+  });
+
+  // Area fill path
+  const areaPath=`M${pts[0]} L${pts.join(' L')} L${(pad.l+cw).toFixed(1)},${(pad.t+ch).toFixed(1)} L${pad.l},${(pad.t+ch).toFixed(1)} Z`;
+  const linePath=`M${pts[0]} L${pts.join(' L')}`;
+
+  // Şu anki değer
+  const nowSc=data[0].sc;
+  const nowCol=nowSc>=70?'#4caf82':nowSc>=55?'#c9a84c':'#cf5050';
+  const nowX=parseFloat(pts[0].split(',')[0]);
+  const nowY=parseFloat(pts[0].split(',')[1]);
+
+  // Y ekseni etiketleri
+  const yLabels=[minSc,Math.round((minSc+maxSc)/2),maxSc].map(v=>{
+    const y=pad.t+ch-(v-minSc)/range*ch;
+    return`<text x="${pad.l-4}" y="${y.toFixed(1)}" text-anchor="end" fill="#666" font-size="9" dominant-baseline="middle">${v}%</text>`;
+  }).join('');
+
+  // X ekseni - her 10 dakikada bir etiket
+  const xLabels=data.filter((_,i)=>i%10===0).map(d=>{
+    const x=pad.l+d.m*(cw/59);
+    return`<text x="${x.toFixed(1)}" y="${(H-4).toFixed(1)}" text-anchor="middle" fill="#666" font-size="9">${d.label}</text>`;
+  }).join('');
+
+  // Yatay grid çizgileri
+  const gridLines=[25,50,75].map(v=>{
+    if(v<minSc||v>maxSc)return'';
+    const y=pad.t+ch-(v-minSc)/range*ch;
+    return`<line x1="${pad.l}" y1="${y.toFixed(1)}" x2="${(pad.l+cw).toFixed(1)}" y2="${y.toFixed(1)}" stroke="#222" stroke-width="1"/>`;
+  }).join('');
+
+  // Peak noktaları (en yüksek 3)
+  const peaks=[...data].sort((a,b)=>b.sc-a.sc).slice(0,3);
+  const peakDots=peaks.map(d=>{
+    const x=pad.l+d.m*(cw/59);
+    const y=pad.t+ch-(d.sc-minSc)/range*ch;
+    const col=d.sc>=70?'#4caf82':d.sc>=55?'#c9a84c':'#cf5050';
+    return`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="${col}" stroke="#0a0a0f" stroke-width="1"/>
+    <text x="${x.toFixed(1)}" y="${(y-6).toFixed(1)}" text-anchor="middle" fill="${col}" font-size="8" font-weight="bold">${d.sc}%</text>`;
+  }).join('');
+
+  el.innerHTML=`
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+    <span style="font-family:Cinzel,serif;font-size:10px;color:var(--gold)">ŞU AN: <strong style="color:${nowCol};font-size:14px">${nowSc}%</strong></span>
+    <span style="font-size:10px;color:var(--mt)">${data[0].label} — ${data[59].label}</span>
+  </div>
+  <svg width="100%" height="${H}" viewBox="0 0 ${W} ${H}" style="overflow:visible">
+    <defs>
+      <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="${nowCol}" stop-opacity="0.3"/>
+        <stop offset="100%" stop-color="${nowCol}" stop-opacity="0.02"/>
+      </linearGradient>
+    </defs>
+    ${gridLines}
+    ${yLabels}
+    ${xLabels}
+    <path d="${areaPath}" fill="url(#areaGrad)"/>
+    <path d="${linePath}" fill="none" stroke="${nowCol}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    ${peakDots}
+    <circle cx="${nowX.toFixed(1)}" cy="${nowY.toFixed(1)}" r="4" fill="${nowCol}" stroke="#0a0a0f" stroke-width="2"/>
+  </svg>`;
+}
+
+function renderTop7Panel(){
+  const el=document.getElementById('top7Panel');
+  if(!el)return;
+  const s=state;
+  if(!s)return;
+  const {lat,lon,tz}=s.location;
+  const now=new Date();
+  const rSym={Saturn:'♄',Sun:'☉',Moon:'☽',Mars:'♂',Mercury:'☿',Jupiter:'♃',Venus:'♀'};
+  const PQ2=buildPQ(s.coupons);
+
+  // Calculate every minute for next 24 hours = 1440 minutes
+  const scores=[];
+  for(let m=0;m<1440;m++){
+    const d=new Date(now.getTime()+m*60000);
+    d.setSeconds(0,0);
+    const res=calcWinScore(d,lat,lon,tz,s.coupons,PQ2);
+    scores.push({date:d,score:res.score,ruler:res.ruler,m});
+  }
+
+  // Pick top 7, but at least 30 min apart from each other
+  const top7=[];
+  const sorted=[...scores].sort((a,b)=>b.score-a.score);
+  for(const item of sorted){
+    if(top7.length>=7)break;
+    const tooClose=top7.some(t=>Math.abs(t.m-item.m)<30);
+    if(!tooClose)top7.push(item);
+  }
+  top7.sort((a,b)=>a.m-b.m);
+
+  const maxSc=Math.max(...top7.map(t=>t.score));
+  const medals=['🥇','🥈','🥉','4','5','6','7'];
+  const byScore=[...top7].sort((a,b)=>b.score-a.score);
+
+  let html='';
+  top7.forEach((item,i)=>{
+    const rank=byScore.indexOf(item)+1;
+    const hh=String(item.date.getHours()).padStart(2,'0');
+    const mm=String(item.date.getMinutes()).padStart(2,'0');
+    const sc=item.score;
+    const col=sc>=70?'var(--grn)':sc>=55?'var(--gold)':'var(--red)';
+    const bw=Math.round(sc/maxSc*100);
+    html+=`<div class="top7-item">
+      <span class="top7-rank">${medals[rank-1]||rank}</span>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="top7-time">${hh}:${mm}</span>
+          <span class="top7-ruler">${rSym[item.ruler]||''} ${item.ruler}</span>
+          <span class="top7-pct" style="color:${col}">${sc}%</span>
+        </div>
+        <div class="top7-bar"><div class="top7-bfill" style="width:${bw}%;background:${col}"></div></div>
+      </div>
+    </div>`;
+  });
+  el.innerHTML=html||'<div style="color:var(--mt);font-size:12px;padding:8px">Hesaplanıyor...</div>';
+}
+
+function buildPQ(coupons){
+  const planets=['Saturn','Sun','Moon','Mars','Mercury','Jupiter','Venus'];
+  const PQ={};
+  planets.forEach(p=>{
+    const h=coupons.filter(c=>c.hourRuler===p&&c.outcome!=='pending');
+    const w=h.filter(c=>c.outcome==='win').length;
+    PQ[p]={score:h.length>=2?Math.round(w/h.length*100):50,count:h.length};
+  });
+  return PQ;
+}
+
+// ================================================================
+// ORACLE
+// ================================================================
+function refreshOracle(){
+  const now=new Date();const {lat,lon,tz}=state.location;
+  const res=calcWinScore(now,lat,lon,tz,state.coupons,PQ);
+  const rSym={Saturn:'♄',Sun:'☉',Moon:'☽',Mars:'♂',Mercury:'☿',Jupiter:'♃',Venus:'♀'};
+  const icon=document.getElementById('opIcon');
+  icon.textContent=rSym[res.ruler]||'⚶';
+  icon.className='op '+(res.score>=65?'good':res.score>=42?'neutral':'bad');
+  document.getElementById('oTitle').textContent=`${res.ruler} Saati — %${res.score}`;
+  document.getElementById('oSub').textContent=`${state.location.city} · ${now.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})} · Ay: ${res.moonSign.sign} · ${res.phase.name}`;
+  const pills=document.getElementById('oPills');pills.innerHTML='';
+  const ap=(t,c)=>{const p=document.createElement('span');p.className=`pill ${c}`;p.textContent=t;pills.appendChild(p);};
+  ap(res.ruler+' Saati',res.score>=65?'g':res.score>=42?'o':'r');
+  ap('Ay: '+res.moonSign.sign,'o');
+  ap(res.phase.name,res.phase.score>5?'g':res.phase.score<0?'r':'o');
+  if(res.voc.voc)ap('⚠ VOC','p');
+  if(res.moonDig.status!=='Normal')ap('Ay '+res.moonDig.status,res.moonDig.score>0?'g':'r');
+  const gMA=res.moonAspects.filter(a=>a.type==='good');
+  const bMA=res.moonAspects.filter(a=>a.type==='bad');
+  if(gMA.length)ap(`Ay ${gMA[0].sym} ${PLANET_TR[gMA[0].p1==='MOON'?gMA[0].p2:gMA[0].p1]}`,'g');
+  if(bMA.length)ap(`Ay ${bMA[0].sym} ${PLANET_TR[bMA[0].p1==='MOON'?bMA[0].p2:bMA[0].p1]}`,'r');
+  res.retroList.filter(k=>['MERCURY','SATURN','MARS','JUPITER'].includes(k)).forEach(k=>ap(PLANET_TR[k]+' R','r'));
+  const vEl=document.getElementById('oVerdict');
+  if(res.voc.voc&&state.settings.voc){vEl.className='verdict voc';vEl.innerHTML=`<strong>☽ VOC — OYNAMA!</strong> Ay boşlukta. ${res.voc.nextSign?res.voc.nextSign+' geçişine kadar':'Dikkat.'} bekle.`;}
+  else if(res.score>=70){vEl.className='verdict play';vEl.innerHTML=`<strong>✦ OYNA —</strong> Koşullar elverişli. ${res.ruler} saati${gMA.length?', Ay uyumlu':''}. ${res.phase.name}. %10 kasa ile tek maç.`;}
+  else if(res.score>=50){vEl.className='verdict caution';vEl.innerHTML=`<strong>⚠ DİKKATLİ —</strong> Nötr dönem. ${bMA.length?'Ay gerilimli. ':''}${res.retroList.length?res.retroList.map(k=>PLANET_TR[k]).join(', ')+' R. ':''}`;}
+  else{vEl.className='verdict wait';vEl.innerHTML=`<strong>✗ BEKLE —</strong> ${res.ruler} saati zayıf (${res.score}%). ${bMA.map(a=>a.sym+PLANET_TR[a.p1==='MOON'?a.p2:a.p1]).join(' ')} Daha iyi saat bekle.`;}
+  renderPlanetRow(res.planets);updateKasa();renderHourTable();
+  renderLiveMinPanel();
+  renderTop7Panel();
+  renderSkyAnalysisPanel(res);
+  renderTop3MonthPanel();
+  renderProtocol(res);
+}
+
+function renderPlanetRow(planets){
+  const row=document.getElementById('planetRow');row.innerHTML='';
+  for(const [k,v] of Object.entries(planets)){if(k==='SOUTH_NODE')continue;const s=lonToSign(v.lon);const c=document.createElement('div');c.className='pchip';c.innerHTML=`<span class="sym">${PLANET_SYM[k]||'⚬'}</span><span class="pos">${s.sign} ${parseFloat(s.deg).toFixed(0)}°</span>${v.retro?'<span class="ret">R</span>':''}`;row.appendChild(c);}
+}
+
+function renderHourTable(){
+  const {lat,lon,tz}=state.location,now=new Date(),data=calcHourlyProbs(now,lat,lon,tz,state.coupons,PQ);
+  const tbl=document.getElementById('hourTbl'),rSym={Saturn:'♄',Sun:'☉',Moon:'☽',Mars:'♂',Mercury:'☿',Jupiter:'♃',Venus:'♀'};
+  tbl.innerHTML=`<tr><th>SAAT</th><th>YÖNETİCİ</th><th>AY ASP.</th><th>%</th></tr>`;
+  data.forEach(d=>{
+    const iC=d.hour===now.getHours(),rc=d.score>=65?'rg':d.score>=45?'rm':'rb';
+    const mA=d.moonAspects.find(a=>true);
+    const aT=mA?`${mA.sym}${PLANET_TR[mA.p1==='MOON'?mA.p2:mA.p1]||''}`:d.voc?.voc?'VOC⚠':'—';
+    const aC=mA?(mA.type==='good'?'ag':'ab'):(d.voc?.voc?'ab':'');
+    tbl.innerHTML+=`<tr style="${iC?'background:rgba(201,168,76,.07)':''}">
+      <td style="${iC?'color:var(--gold);font-weight:600':''}">${d.hour}:00${iC?' ◀':''}</td>
+      <td>${rSym[d.ruler]||''} ${d.ruler}</td>
+      <td class="${aC}">${aT}</td>
+      <td class="${rc}"><strong>${d.score}%</strong><div class="pbar"><div class="pfill" style="width:${d.score}%;background:${d.score>=65?'var(--grn)':d.score>=45?'var(--gold)':'var(--red)'}"></div></div></td>
+    </tr>`;
+  });
+}
+
+function renderProtocol(res){
+  const el=document.getElementById('protocolEl'),now=new Date();
+  const today=state.coupons.filter(c=>new Date(c.date).toDateString()===now.toDateString());
+  const pending=today.filter(c=>c.outcome==='pending');
+  const cL=(()=>{const s=[...state.coupons].sort((a,b)=>new Date(b.date)-new Date(a.date));let n=0;for(const c of s){if(c.outcome==='loss')n++;else break;}return n;})();
+  const cur=state.kasa;
+  const checks=[
+    {pass:pending.length===0,text:pending.length===0?'Açık maç yok':`${pending.length} açık maç var — bekle`},
+    {pass:cL<2,text:cL>=2?`⚠ ${cL} üst üste kayıp — MOLA VER`:'Art arda kayıp yok'},
+    {pass:!res.voc.voc||!state.settings.voc,text:res.voc.voc?'⚠ Ay VOC — oynama':'Ay aktif'},
+    {pass:res.score>=50||!state.settings.badHour,text:res.score<50?`Zayıf saat ${res.score}%`:`Saat skoru: ${res.score}%`},
+    {pass:state.kasa>0,text:state.kasa>0?`Kasa: ${Math.round(cur).toLocaleString('tr')}₺ — Max: ${Math.round(cur*0.1).toLocaleString('tr')}₺`:'Kasa girilmemiş'},
+  ];
+  el.innerHTML=checks.map(c=>`<div class="pci"><span class="${c.pass?'cpass':'cfail'}">${c.pass?'✓':'✗'}</span><span style="color:var(--tx2)">${c.text}</span></div>`).join('');
+}
+
+function getNetPnl(){return state.coupons.reduce((s,c)=>{if(c.outcome==='win')return s+(c.amount*c.odds-c.amount);if(c.outcome==='loss')return s-c.amount;return s;},0);}
+function updateKasa(){const cur=state.kasa;document.getElementById('kasaDisplay').textContent=Math.round(cur).toLocaleString('tr')+' ₺';document.getElementById('kasaLim').textContent=Math.round(cur*0.1).toLocaleString('tr')+' ₺';}
+
+// ================================================================
+// PHOTO
+// ================================================================
+// Fotoğraf kuyruğu
+let photoQueue = [];
+
+function handlePhoto(e){
+  const files=Array.from(e.target.files);
+  if(!files.length)return;
+  photoQueue=files;
+  const qEl=document.getElementById('photoQueue');
+  qEl.style.display='block';
+  qEl.innerHTML=`
+    <div style="background:var(--bg2);border:1px solid var(--br2);border-radius:7px;padding:10px;font-size:12px">
+      <div style="font-family:Cinzel,serif;font-size:9px;color:var(--gold);letter-spacing:2px;margin-bottom:8px">📋 YÜKLEME KUYRUĞU (${files.length} fotoğraf)</div>
+      <div id="queueList">${files.map((f,i)=>`
+        <div id="qitem_${i}" style="display:flex;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.03)">
+          <span style="color:var(--mt);font-size:10px;min-width:20px">${i+1}.</span>
+          <span style="color:var(--tx2);flex:1;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${f.name}</span>
+          <span id="qstatus_${i}" style="font-size:10px;color:var(--mt)">Bekliyor</span>
+        </div>`).join('')}
+      </div>
+      <div id="queueProgress" style="margin-top:8px;display:none">
+        <div style="background:var(--br);border-radius:3px;height:4px;overflow:hidden">
+          <div id="qProgressBar" style="height:100%;background:var(--gold);border-radius:3px;transition:width .3s;width:0%"></div>
+        </div>
+        <div id="qProgressText" style="font-size:10px;color:var(--mt);margin-top:4px;text-align:center">0 / ${files.length}</div>
+      </div>
+    </div>`;
+  document.getElementById('uploadArea').classList.add('has');
+  document.getElementById('readBtn').style.display='block';
+  document.getElementById('readBtn').textContent=`🔍 ${files.length} KUPONU OKU`;
+}
+
+async function readAllCoupons(){
+  if(!state.apiKey){showToast('API anahtarı gir!','red');return;}
+  if(!photoQueue.length){showToast('Fotoğraf seç!','red');return;}
+  const btn=document.getElementById('readBtn');
+  btn.disabled=true;
+  document.getElementById('queueProgress').style.display='block';
+  const results=[];
+  let saved=0,failed=0;
+  for(let i=0;i<photoQueue.length;i++){
+    const file=photoQueue[i];
+    const statusEl=document.getElementById('qstatus_'+i);
+    const itemEl=document.getElementById('qitem_'+i);
+    if(statusEl)statusEl.innerHTML='<span style="color:var(--gold)">Okunuyor<span class="ldots"></span></span>';
+    try{
+      const pList=await readSinglePhoto(file);
+      if(pList&&pList.length>0){
+        let fc=0;
+        for(const pd of pList){
+          if(!pd||!pd.match)continue;
+          const ds=(pd.date||new Date().toISOString().split('T')[0])+'T'+(pd.time||'12:00')+':00';
+          pd.date=ds;
+          const astro=calcWinScore(new Date(ds),state.location.lat,state.location.lon,state.location.tz,state.coupons,PQ);
+          state.coupons.push(buildCoupon(pd,astro));
+          saved++;fc++;
+        }
+        if(statusEl)statusEl.innerHTML='<span style="color:var(--grn)">✓ '+fc+' kupon</span>';
+        if(itemEl)itemEl.style.borderColor='rgba(79,201,122,.2)';
+      }else{
+        failed++;
+        if(statusEl)statusEl.innerHTML='<span style="color:var(--red2)">✗ Okunamadı</span>';
+      }
+    }catch(err){
+      failed++;
+      if(statusEl)statusEl.innerHTML='<span style="color:var(--red2)">✗ Hata</span>';
+    }
+    const pct=Math.round(((i+1)/photoQueue.length)*100);
+    document.getElementById('qProgressBar').style.width=pct+'%';
+    document.getElementById('qProgressText').textContent=`${i+1} / ${photoQueue.length} · ${saved} kaydedildi${failed?', '+failed+' hata':''}`;
+    // Rate limit için küçük bekleme
+    if(i<photoQueue.length-1)await new Promise(r=>setTimeout(r,800));
+  }
+  updatePQ();saveState();
+  btn.disabled=false;
+  btn.textContent='✓ TAMAMLANDI';
+  showToast(`${saved} kupon kaydedildi${failed?' · '+failed+' hata':''}!`,failed?'red':'green');
+  refreshCouponList();
+  if(document.getElementById('page-oracle').classList.contains('active'))refreshOracle();
+}
+
+async function readSinglePhoto(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=async ev=>{
+      const b64=ev.target.result.split(',')[1],mt=file.type;
+      const isGemini=state.apiKey&&(state.apiKey.startsWith('AQ.')||state.apiKey.startsWith('AIza'));
+      const prompt='Bu bahis gecmisi ekran goruntusunu analiz et. Gordugun TUM kuponlari bul. SADECE JSON array dondur: [{"match":"takim1-takim2","league":"lig","pick":"Ust 2.5","odds":1.85,"amount":1000,"time":"HH:MM","date":"YYYY-MM-DD","outcome":"win/loss/pending","finalScore":"2-3","htScore":"1-1","htGoals":2,"totalGoals":5,"pickType":"ust_25","threshDiff":2.5}] KAZANC=win KAYIP=loss IADE=pending';
+      try{
+        let txt='';
+        if(isGemini){
+          const url='https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key='+state.apiKey;
+          const resp=await fetch(url,{
+            method:'POST',
+            headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({
+              contents:[{parts:[
+                {inline_data:{mime_type:mt,data:b64}},
+                {text:prompt}
+              ]}],
+              generationConfig:{temperature:0}
+            })
+          });
+          const data=await resp.json();
+          if(data.error) throw new Error(data.error.message);
+          txt=data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts&&data.candidates[0].content.parts[0]?data.candidates[0].content.parts[0].text:'';
+        } else {
+          const resp=await fetch('https://api.anthropic.com/v1/messages',{
+            method:'POST',
+            headers:{'Content-Type':'application/json','x-api-key':state.apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+            body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1200,
+              messages:[{role:'user',content:[
+                {type:'image',source:{type:'base64',media_type:mt,data:b64}},
+                {type:'text',text:prompt}
+              ]}]
+            })
+          });
+          const data=await resp.json();
+          txt=data.content?data.content.find(function(c){return c.type==='text';})||'':'';
+          if(txt&&txt.text) txt=txt.text;
+        }
+        const clean=txt.replace(/```json|```/g,'').trim();
+        const p=JSON.parse(clean);
+        resolve(Array.isArray(p)?p:[p]);
+      }catch(err){reject(err);}
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+
+async function readCoupon(){await readAllCoupons();}
+
+function showParsedResult(parsed){
+  const ds=(parsed.date||new Date().toISOString().split('T')[0])+'T'+(parsed.time||'12:00')+':00';
+  const dObj=new Date(ds);
+  const astro=calcWinScore(dObj,state.location.lat,state.location.lon,state.location.tz,state.coupons,PQ);
+  const mAT=astro.moonAspects.slice(0,2).map(a=>`${a.sym}${PLANET_TR[a.p1==='MOON'?a.p2:a.p1]||''}`).join(' ');
+  const res=document.getElementById('readResult');res.style.display='block';
+  res.innerHTML=`<div style="background:var(--bg2);border:1px solid var(--br2);border-radius:7px;padding:12px;font-size:12px">
+    <div style="font-family:Cinzel,serif;font-size:9px;color:var(--grn);letter-spacing:2px;margin-bottom:8px">✓ OKUNDU</div>
+    <div class="dr"><span class="dk">Maç</span><span class="dv">${parsed.match||'—'}</span></div>
+    <div class="dr"><span class="dk">Seçim / Oran</span><span class="dv">${parsed.pick} · ${parsed.odds}</span></div>
+    <div class="dr"><span class="dk">Miktar</span><span class="dv">${parsed.amount}₺</span></div>
+    <div class="dr"><span class="dk">Bahis Dakikası</span><span class="dv">${parsed.betMinute!=null?parsed.betMinute+"'":'-'}</span></div>
+    <div class="dr"><span class="dk">Canlı Skor</span><span class="dv">${parsed.liveScore||'-'}</span></div>
+    <div class="dr"><span class="dk">1.Devre</span><span class="dv">${parsed.htScore||'-'} (${parsed.htGoals??'-'} gol)</span></div>
+    <div class="dr"><span class="dk">Final</span><span class="dv">${parsed.finalScore||'-'} (${parsed.totalGoals??'-'} gol)</span></div>
+    <div class="dr"><span class="dk">Eşik Farkı</span><span class="dv">${parsed.threshDiff!=null?(parsed.threshDiff>0?'+':'')+parsed.threshDiff:'-'}</span></div>
+    <div class="dr"><span class="dk">Gezegen Saati</span><span class="dv" style="color:var(--gold)">${astro.ruler}</span></div>
+    <div class="dr"><span class="dk">Ay / Faz</span><span class="dv">${astro.moonSign.sign} · ${astro.phase.name}</span></div>
+    <div class="dr"><span class="dk">Ay Aspekt</span><span class="dv">${mAT||'—'}</span></div>
+    <div class="dr"><span class="dk">VOC</span><span class="dv" style="color:${astro.voc.voc?'var(--red2)':'var(--grn)'}">${astro.voc.voc?'AKTIF ⚠':'Yok'}</span></div>
+    <div class="dr"><span class="dk">Astro Skor</span><span class="dv" style="color:${astro.score>=65?'var(--grn)':astro.score>=45?'var(--gold)':'var(--red)'}">${astro.score}%</span></div>
+    <div class="dr"><span class="dk">Sonuç</span><span class="dv" style="color:${parsed.outcome==='win'?'var(--grn)':parsed.outcome==='loss'?'var(--red2)':'var(--gold)'}">${parsed.outcome==='win'?'KAZANÇ':parsed.outcome==='loss'?'KAYIP':'AÇIK'}</span></div>
+    <button class="btn bs bfl" style="margin-top:10px" onclick='saveParsed(${JSON.stringify(parsed)})'>💾 KAYDET</button>
+  </div>`;
+}
+
+function buildSkySnapshot(astro){
+  // Tam gökyüzü snapshot - tüm gezegenler, açılar, burçlar, evler
+  const snap={};
+  for(const[k,v] of Object.entries(astro.planets)){
+    const s=lonToSign(v.lon);
+    snap[k]={lon:parseFloat(v.lon.toFixed(4)),retro:v.retro,sign:s.sign,signIdx:s.signIdx,deg:parseFloat(s.deg)};
+  }
+  return{
+    planets:snap,
+    aspects:astro.aspects.map(a=>({p1:a.p1,p2:a.p2,name:a.name,sym:a.sym,type:a.type,orb:parseFloat(a.orb),score:a.score,applying:a.applying})),
+    moonAspects:astro.moonAspects.map(a=>({p1:a.p1,p2:a.p2,name:a.name,sym:a.sym,type:a.type,orb:parseFloat(a.orb),score:a.score})),
+    houses:{asc:parseFloat(astro.houses.asc.toFixed(2)),mc:parseFloat(astro.houses.mc.toFixed(2)),cusps:astro.houses.cusps.map(c=>parseFloat(c.toFixed(2)))},
+    moonSign:astro.moonSign.sign,moonSignDeg:astro.moonSign.deg,
+    moonPhase:astro.phase.name,moonPhaseAge:astro.phase.age,moonPhaseScore:astro.phase.score,
+    moonHouse:astro.moonHouse,jupHouse:astro.jupHouse,
+    moonDig:astro.moonDig.status,moonDigScore:astro.moonDig.score,
+    voc:astro.voc.voc,
+    hourRuler:astro.ruler,hourNum:astro.chHour.hourNum,
+    sunrise:astro.chHour.sunrise,sunset:astro.chHour.sunset,
+    retroList:astro.retroList,
+    astroScore:astro.score,
+  };
+}
+
+function buildCoupon(data,astro){
+  const sky=buildSkySnapshot(astro);
+  return{id:Date.now(),match:data.match||'',league:data.league||'',pick:data.pick||'',
+    pickType:data.pickType||'',odds:parseFloat(data.odds)||1,amount:parseFloat(data.amount)||0,
+    time:data.time||'',date:data.date,outcome:data.outcome||'pending',
+    finalScore:data.finalScore||null,htScore:data.htScore||null,
+    htGoals:data.htGoals!=null?parseInt(data.htGoals):null,
+    ftGoals:data.ftGoals!=null?parseInt(data.ftGoals):null,
+    totalGoals:data.totalGoals!=null?parseInt(data.totalGoals):null,
+    betMinute:data.betMinute!=null?parseInt(data.betMinute):null,
+    liveScore:data.liveScore||null,threshDiff:data.threshDiff!=null?parseFloat(data.threshDiff):null,
+    // Kısa erişim alanları (geriye uyumluluk)
+    hourRuler:sky.hourRuler,astroScore:sky.astroScore,moonSign:sky.moonSign,
+    moonPhase:sky.moonPhase,voc:sky.voc,aspects:sky.moonAspects.slice(0,5),
+    jupHouse:sky.jupHouse,moonHouse:sky.moonHouse,moonDig:sky.moonDig,
+    retroList:sky.retroList,phase:sky.moonPhase,
+    timeBlock:data.time?`${Math.floor(parseInt((data.time||'12:00').split(':')[0])/4)*4}:00`:'?',
+    // Tam gökyüzü snapshot
+    sky:sky,
+  };
+}
+
+function saveParsed(parsed){
+  const ds=(parsed.date||new Date().toISOString().split('T')[0])+'T'+(parsed.time||'12:00')+':00';
+  parsed.date=ds;
+  const astro=calcWinScore(new Date(ds),state.location.lat,state.location.lon,state.location.tz,state.coupons,PQ);
+  state.coupons.push(buildCoupon(parsed,astro));
+  updatePQ();saveState();showToast('Kaydedildi!','green');
+  document.getElementById('readResult').style.display='none';
+  document.getElementById('photoPreview').style.display='none';
+  document.getElementById('uploadArea').classList.remove('has');
+  document.getElementById('readBtn').style.display='none';
+  state.photoFile=null;refreshCouponList();
+}
+
+function addManualCoupon(){
+  const match=document.getElementById('m_match').value,pick=document.getElementById('m_pick').value;
+  const odds=parseFloat(document.getElementById('m_odds').value),amount=parseFloat(document.getElementById('m_amount').value);
+  if(!match||!pick||!odds||!amount){showToast('Eksik alan!','red');return;}
+  const time=document.getElementById('m_time').value,date=document.getElementById('m_date').value||new Date().toISOString().split('T')[0];
+  const ds=date+'T'+(time||'12:00')+':00';
+  const astro=calcWinScore(new Date(ds),state.location.lat,state.location.lon,state.location.tz,state.coupons,PQ);
+  const htGoals=document.getElementById('m_htGoals').value;
+  const ftGoals=document.getElementById('m_ftGoals').value;
+  const totalGoals=document.getElementById('m_totalGoals').value;
+  const threshDiff=document.getElementById('m_threshDiff').value;
+  const betMinute=document.getElementById('m_minute').value;
+  const data={match,league:document.getElementById('m_league').value,pick,pickType:document.getElementById('m_pickType').value,odds,amount,time,date:ds,
+    outcome:document.getElementById('m_outcome').value,
+    finalScore:document.getElementById('m_ft').value||null,htScore:document.getElementById('m_ht').value||null,
+    htGoals:htGoals!==''?htGoals:null,ftGoals:ftGoals!==''?ftGoals:null,
+    totalGoals:totalGoals!==''?totalGoals:null,betMinute:betMinute!==''?betMinute:null,
+    liveScore:document.getElementById('m_liveScore').value||null,threshDiff:threshDiff!==''?threshDiff:null};
+  state.coupons.push(buildCoupon(data,astro));
+  updatePQ();saveState();showToast('Eklendi!','green');
+  ['m_match','m_league','m_pick','m_odds','m_amount','m_time','m_ht','m_ft','m_htGoals','m_ftGoals','m_totalGoals','m_threshDiff','m_minute','m_liveScore'].forEach(id=>document.getElementById(id).value='');
+  refreshCouponList();
+}
+
+function updateCouponOutcome(id,outcome){
+  const c=state.coupons.find(x=>x.id===id);
+  if(c){c.outcome=outcome;updatePQ();saveState();refreshCouponList();
+    if(document.getElementById('page-oracle').classList.contains('active'))refreshOracle();
+    showToast(outcome==='win'?'✦ Kazanç!':'✗ Kayıp',outcome==='win'?'green':'red');}
+}
+
+function deleteCoupon(id){if(!confirm('Silinsin mi?'))return;state.coupons=state.coupons.filter(x=>x.id!==id);updatePQ();saveState();refreshCouponList();showToast('Silindi','');}
+
+function refreshCouponList(){
+  const el=document.getElementById('couponList');
+  if(!state.coupons.length){el.innerHTML='<div class="empty"><div class="ico">🎫</div><p>Kupon yok</p></div>';return;}
+  const sorted=[...state.coupons].sort((a,b)=>new Date(b.date)-new Date(a.date));
+  el.innerHTML='';
+  sorted.forEach(c=>{
+    const div=document.createElement('div');div.className=`ci ${c.outcome}`;
+    const aT=c.aspects?.filter(a=>a.p1==='MOON'||a.p2==='MOON').map(a=>`${a.sym}${a.name}`).join(' ')||'—';
+    const tDiff=c.threshDiff!=null?(c.threshDiff>0?'<span style="color:var(--grn)">+'+c.threshDiff+' gol fazla</span>':'<span style="color:var(--red2)">'+c.threshDiff+' gol eksik</span>'):'—';
+    div.innerHTML=`
+    <div class="cih" onclick="toggleDet(${c.id})">
+      <div><div class="cm">${c.match}</div>
+      <div class="cmt">${c.pick} · ${c.odds} · ${c.amount?.toLocaleString('tr')}₺ · ${new Date(c.date).toLocaleDateString('tr-TR')} ${c.time||''}</div></div>
+      <span class="cbg ${c.outcome}">${c.outcome==='win'?'KAZANÇ':c.outcome==='loss'?'KAYIP':'AÇIK'}</span>
+    </div>
+    <div class="cd" id="det_${c.id}">
+      <div class="dr"><span class="dk">Lig / Tip</span><span class="dv">${c.league||'—'} · ${c.pickType||'—'}</span></div>
+      <div class="dr"><span class="dk">Bahis Dakikası</span><span class="dv">${c.betMinute!=null?c.betMinute+"'":'-'}</span></div>
+      <div class="dr"><span class="dk">Canlı Skor</span><span class="dv">${c.liveScore||'-'}</span></div>
+      <div class="dr"><span class="dk">1. Devre</span><span class="dv">${c.htScore||'-'} · ${c.htGoals!=null?c.htGoals+' gol':'-'}</span></div>
+      <div class="dr"><span class="dk">Final Skor</span><span class="dv">${c.finalScore||'-'} · ${c.totalGoals!=null?c.totalGoals+' gol':'-'}</span></div>
+      <div class="dr"><span class="dk">Eşik Farkı</span><span class="dv">${tDiff}</span></div>
+      <div class="dr"><span class="dk">Gezegen Saati</span><span class="dv" style="color:var(--gold)">${c.hourRuler||'—'}</span></div>
+      <div class="dr"><span class="dk">Ay / Faz</span><span class="dv">${c.moonSign||'—'} · ${c.moonPhase||'—'}</span></div>
+      <div class="dr"><span class="dk">Ay Aspekt</span><span class="dv">${aT}</span></div>
+      <div class="dr"><span class="dk">VOC</span><span class="dv" style="color:${c.voc?'var(--red2)':'var(--grn)'}">${c.voc?'AKTIF ⚠':'Yok'}</span></div>
+      <div class="dr"><span class="dk">Astro Skor</span><span class="dv" style="color:${(c.astroScore||0)>=65?'var(--grn)':(c.astroScore||0)>=45?'var(--gold)':'var(--red)'}">${c.astroScore||'?'}%</span></div>
+      ${c.outcome==='pending'?`<div style="display:flex;gap:6px;margin-top:8px">
+        <button class="btn bs" style="flex:1" onclick="updateCouponOutcome(${c.id},'win')">✓ KAZANDIM</button>
+        <button class="btn bd" style="flex:1" onclick="updateCouponOutcome(${c.id},'loss')">✗ KAYBETTİM</button>
+      </div>`:''}
+      <button class="btn bd" style="width:100%;margin-top:6px;padding:5px" onclick="deleteCoupon(${c.id})">SİL</button>
+    </div>`;
+    el.appendChild(div);
+  });
+}
+
+function toggleDet(id){document.getElementById('det_'+id).classList.toggle('open');}
+
+// ================================================================
+// PLANET QUALITY UPDATE
+// ================================================================
+function updatePQ(){
+  const fin=state.coupons.filter(c=>c.outcome!=='pending');
+  if(fin.length<3)return;
+  ['Saturn','Sun','Moon','Mars','Mercury','Jupiter','Venus'].forEach(p=>{
+    const h=fin.filter(c=>c.hourRuler===p);
+    if(h.length>=2){const w=h.filter(c=>c.outcome==='win').length;PQ[p]={score:Math.round(w/h.length*100)};}
+  });
+}
+
+// ================================================================
+// ANALİZ
+// ================================================================
+function refreshAnaliz(){
+  const fin=state.coupons.filter(c=>c.outcome!=='pending');
+  const wins=fin.filter(c=>c.outcome==='win');
+  const losses=fin.filter(c=>c.outcome==='loss');
+  const net=getNetPnl();
+  document.getElementById('stW').textContent=wins.length;
+  document.getElementById('stL').textContent=losses.length;
+  document.getElementById('stR').textContent=fin.length?Math.round(wins.length/fin.length*100)+'%':'0%';
+  document.getElementById('stN').textContent=(net>=0?'+':'')+Math.round(net).toLocaleString('tr')+'₺';
+  document.getElementById('stN').style.color=net>=0?'var(--grn)':'var(--red)';
+
+  const {lat,lon,tz}=state.location;
+
+  // Enrich each coupon with full astro
+  const enriched=fin.map(c=>{
+    const date=new Date(c.date);
+    const jd=toJD(date);
+    const planets=getAllPlanets(date);
+    const houses=calcHouses(jd,lat,lon);
+    const allAspects=getAspects(planets);
+    const moonAspects=allAspects.filter(a=>a.p1==='MOON'||a.p2==='MOON');
+    const jupAspects=allAspects.filter(a=>(a.p1==='JUPITER'||a.p2==='JUPITER')&&a.p1!=='MOON'&&a.p2!=='MOON');
+    const satAspects=allAspects.filter(a=>(a.p1==='SATURN'||a.p2==='SATURN')&&a.p1!=='MOON'&&a.p2!=='MOON');
+    const marsAspects=allAspects.filter(a=>(a.p1==='MARS'||a.p2==='MARS')&&a.p1!=='MOON'&&a.p2!=='MOON');
+    const phase=moonPhase(jd);
+    const voc=isVOC(planets);
+    const moonHouse=getPlanetHouse(planets.MOON.lon,houses.cusps);
+    const jupHouse=getPlanetHouse(planets.JUPITER.lon,houses.cusps);
+    const sunHouse=getPlanetHouse(planets.SUN.lon,houses.cusps);
+    const moonDig=getPlanetDignity('MOON',planets.MOON.lon);
+    const jupDig=getPlanetDignity('JUPITER',planets.JUPITER.lon);
+    const sunDig=getPlanetDignity('SUN',planets.SUN.lon);
+    const retroList=Object.entries(planets).filter(([k,v])=>v.retro).map(([k])=>k);
+    const moonSign=lonToSign(planets.MOON.lon).sign;
+    const sunSign=lonToSign(planets.SUN.lon).sign;
+    const h=date.getHours();
+    const timeBlock=h>=8&&h<12?'Sabah(8-12)':h>=12&&h<16?'Öğlen(12-16)':h>=16&&h<20?'Akşam(16-20)':'Gece(20-8)';
+
+    // Best moon aspect
+    const bestMA=moonAspects.length?moonAspects.sort((a,b)=>parseFloat(a.orb)-parseFloat(b.orb))[0]:null;
+    const bestMAStr=bestMA?`Ay ${bestMA.sym} ${PLANET_TR[bestMA.p1==='MOON'?bestMA.p2:bestMA.p1]||''}`: 'Ay aspektsiz';
+    const moonAspType=bestMA?bestMA.type:'neutral';
+    // Moon aspect orb range
+    const moonAspOrb=bestMA?parseFloat(bestMA.orb):null;
+    const moonAspOrbRange=moonAspOrb===null?'Aspektsiz':moonAspOrb<=2?'Dar (0-2°)':moonAspOrb<=5?'Orta (2-5°)':'Geniş (5-8°)';
+
+    // Best Jupiter aspect
+    const bestJA=jupAspects.sort((a,b)=>parseFloat(a.orb)-parseFloat(b.orb))[0];
+    const jupAspStr=bestJA?`♃ ${bestJA.sym} ${PLANET_TR[bestJA.p1==='JUPITER'?bestJA.p2:bestJA.p1]||''}`: '♃ aspektsiz';
+    const jupAspOrb=bestJA?parseFloat(bestJA.orb):null;
+    const jupAspOrbRange=jupAspOrb===null?'Aspektsiz':jupAspOrb<=2?'Dar (0-2°)':jupAspOrb<=5?'Orta (2-5°)':'Geniş (5-8°)';
+
+    // Best Saturn aspect
+    const bestSA=satAspects.sort((a,b)=>parseFloat(a.orb)-parseFloat(b.orb))[0];
+    const satAspStr=bestSA?`♄ ${bestSA.sym} ${PLANET_TR[bestSA.p1==='SATURN'?bestSA.p2:bestSA.p1]||''}`: '♄ aspektsiz';
+
+    // Best Mars aspect
+    const bestMarsA=marsAspects.sort((a,b)=>parseFloat(a.orb)-parseFloat(b.orb))[0];
+    const marsAspStr=bestMarsA?`♂ ${bestMarsA.sym} ${PLANET_TR[bestMarsA.p1==='MARS'?bestMarsA.p2:bestMarsA.p1]||''}`: '♂ aspektsiz';
+
+    // Outer planet aspects (Uranus/Neptune/Pluto with Moon)
+    const outerMA=moonAspects.filter(a=>['URANUS','NEPTUNE','PLUTO'].includes(a.p1==='MOON'?a.p2:a.p1));
+    const outerMAStr=outerMA.length?outerMA.map(a=>`Ay ${a.sym} ${PLANET_TR[a.p1==='MOON'?a.p2:a.p1]||''}`).join(', '):'Dış gezegen aspekti yok';
+
+    // ASC proximity (planet within 5° of ASC)
+    const asc=houses.asc;
+    const ascPlanets=Object.entries(planets).filter(([k,v])=>{let d=Math.abs(v.lon-asc);if(d>180)d=360-d;return d<=5;}).map(([k])=>PLANET_TR[k]||k);
+    const ascStr=ascPlanets.length?ascPlanets.join(', ')+' ASC yakını':'ASC boş';
+
+    // Sun dignity
+    const sunDigStr=`Güneş ${sunDig.status}`;
+
+    // Planet speed (Moon moves ~13°/day, check if fast or slow)
+    const moonSpeedFast=true; // simplified
+
+    // 2nd half goals
+    const ftGoals2=c.totalGoals!=null&&c.htGoals!=null?c.totalGoals-c.htGoals:null;
+
+    return{...c,moonSign,sunSign,moonAspType,bestMAStr,moonAspOrbRange,jupAspStr,jupAspOrbRange,satAspStr,marsAspStr,outerMAStr,ascStr,moonHouse,jupHouse,sunHouse,moonDig:moonDig.status,jupDig:jupDig.status,sunDigStr,retroList,phase:phase.name,voc:voc.voc,timeBlock,ftGoals2,league:c.league||'Diğer'};
+  });
+
+  renderAllPatterns(enriched,fin);
+  renderCombinePattern(enriched);
+  renderOptimalHours();
+}
+
+function groupBy(arr,keyFn){
+  const g={};
+  arr.forEach(c=>{
+    const k=keyFn(c);
+    if(k==null||k==='')return;
+    if(!g[k])g[k]={w:0,l:0};
+    if(c.outcome==='win')g[k].w++;else g[k].l++;
+  });
+  return g;
+}
+
+function patternHTML(g,minCount=1,sortByRate=true){
+  let entries=Object.entries(g).filter(([k,d])=>d.w+d.l>=minCount);
+  if(sortByRate) entries.sort((a,b)=>(b[1].w/(b[1].w+b[1].l))-(a[1].w/(a[1].w+a[1].l)));
+  return entries.map(([k,d])=>{
+    const t=d.w+d.l,r=Math.round(d.w/t*100),rc=r>=65?'rg':r>=45?'rm':'rb';
+    return`<tr><td>${k}</td><td style="color:var(--grn)">${d.w}</td><td style="color:var(--red)">${d.l}</td><td class="${rc}"><strong>${r}%</strong></td></tr>`;
+  }).join('');
+}
+
+function setTbl(id,header,html){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.innerHTML=`<tr><th>${header}</th><th>K</th><th>K</th><th>%</th></tr>${html||'<tr><td colspan="4" style="color:var(--mt);text-align:center;font-size:11px">Yeterli veri yok</td></tr>'}`;
+}
+
+function renderAllPatterns(e,fin){
+  const rSym={Saturn:'♄',Sun:'☉',Moon:'☽',Mars:'♂',Mercury:'☿',Jupiter:'♃',Venus:'♀'};
+  // Gezegen saati
+  const pg=groupBy(e,c=>c.hourRuler?`${rSym[c.hourRuler]||''} ${c.hourRuler}`:null);
+  const pRows=Object.entries(pg).filter(([k,d])=>d.w+d.l>=1).sort((a,b)=>(b[1].w/(b[1].w+b[1].l))-(a[1].w/(a[1].w+a[1].l))).map(([k,d])=>{const t=d.w+d.l,r=Math.round(d.w/t*100),rc=r>=65?'rg':r>=45?'rm':'rb';return`<tr><td>${k}</td><td style="color:var(--grn)">${d.w}</td><td style="color:var(--red)">${d.l}</td><td class="${rc}"><strong>${r}%</strong></td><td class="${rc}">${r>=65?'✦ OYNA':r>=45?'≈ NÖTR':'✗ KAÇIN'}</td></tr>`;}).join('');
+  const el=document.getElementById('planTbl');if(el)el.innerHTML=`<tr><th>GEZEGEN SAATİ</th><th>K</th><th>K</th><th>%</th><th>DURUM</th></tr>${pRows}`;
+
+  setTbl('moonTbl','AY BURCU',patternHTML(groupBy(e,c=>c.moonSign)));
+  setTbl('moonAspTbl','AY ASPEKTİ',patternHTML(groupBy(e,c=>c.bestMAStr)));
+  setTbl('moonAspTypeTbl','ASPEKT TİPİ',patternHTML(groupBy(e,c=>c.moonAspType==='good'?'Uyumlu Aspekt':c.moonAspType==='bad'?'Gerilimli Aspekt':'Nötr/Aspektsiz')));
+  setTbl('moonAspOrbTbl','AY ASPEKTİ ORB ARALIĞI',patternHTML(groupBy(e,c=>c.moonAspOrbRange)));
+  setTbl('jupAspTbl','JÜPİTER ASPEKTİ',patternHTML(groupBy(e,c=>c.jupAspStr)));
+  setTbl('jupAspOrbTbl','JÜPİTER ASPEKTİ ORB',patternHTML(groupBy(e,c=>c.jupAspOrbRange)));
+  setTbl('satAspTbl','SATÜRN ASPEKTİ',patternHTML(groupBy(e,c=>c.satAspStr)));
+  setTbl('marsAspTbl','MARS ASPEKTİ',patternHTML(groupBy(e,c=>c.marsAspStr)));
+  setTbl('outerAspTbl','DIŞ GEZEGEN (Ü/N/P) ASPEKTİ',patternHTML(groupBy(e,c=>c.outerMAStr)));
+  setTbl('moonHouseTbl','AY EVİ',patternHTML(groupBy(e,c=>c.moonHouse?`Ay ${c.moonHouse}. Ev`:null)));
+  setTbl('jupHouseTbl','JÜPİTER EVİ',patternHTML(groupBy(e,c=>c.jupHouse?`♃ ${c.jupHouse}. Ev`:null)));
+  setTbl('sunHouseTbl','GÜNEŞ EVİ',patternHTML(groupBy(e,c=>c.sunHouse?`☉ ${c.sunHouse}. Ev`:null)));
+  setTbl('moonDigTbl','AY DİGNİTY',patternHTML(groupBy(e,c=>`Ay ${c.moonDig}`)));
+  setTbl('jupDigTbl','JÜPİTER DİGNİTY',patternHTML(groupBy(e,c=>`♃ ${c.jupDig}`)));
+  setTbl('sunDigTbl','GÜNEŞ DİGNİTY',patternHTML(groupBy(e,c=>c.sunDigStr)));
+  setTbl('ascTbl','ASC YAKINI GEZEGEN',patternHTML(groupBy(e,c=>c.ascStr)));
+  setTbl('phaseTbl','AY FAZI',patternHTML(groupBy(e,c=>c.phase)));
+  setTbl('vocTbl','VOC DURUMU',patternHTML(groupBy(e,c=>c.voc?'VOC Aktif':'VOC Değil')));
+  setTbl('retroTbl','RETROGRADE DURUMU',patternHTML(groupBy(e,c=>{const r=c.retroList.filter(p=>['MERCURY','VENUS','MARS','JUPITER','SATURN'].includes(p)).map(p=>PLANET_TR[p]+' R').join(', ');return r||'Retrograde Yok';})));
+  setTbl('timeTbl','SAAT BLOĞU',patternHTML(groupBy(e,c=>c.timeBlock)));
+  setTbl('sunSignTbl','GÜNEŞ BURCU',patternHTML(groupBy(e,c=>c.sunSign?`☉ ${c.sunSign}`:null)));
+  setTbl('leagueTbl','LİG',patternHTML(groupBy(e,c=>c.league||'Diğer')));
+
+  // Odds ranges
+  const oddsRanges=[{lbl:'1.0–1.5',min:1,max:1.5},{lbl:'1.5–2.0',min:1.5,max:2.0},{lbl:'2.0–2.5',min:2.0,max:2.5},{lbl:'2.5–3.0',min:2.5,max:3.0},{lbl:'3.0–4.0',min:3.0,max:4.0},{lbl:'4.0+',min:4.0,max:99}];
+  const oddsRows=oddsRanges.map(r=>{const h=fin.filter(c=>c.odds>=r.min&&c.odds<r.max);if(!h.length)return'';const w=h.filter(c=>c.outcome==='win').length,rate=Math.round(w/h.length*100),rc=rate>=65?'rg':rate>=45?'rm':'rb';return`<tr><td>${r.lbl}</td><td style="color:var(--grn)">${w}</td><td style="color:var(--red)">${h.length-w}</td><td class="${rc}"><strong>${rate}%</strong></td></tr>`;}).join('');
+  setTbl('oddsTbl','ORAN ARALIĞI',oddsRows);
+
+  // Pick type
+  const pm={'ust_05':'Üst 0.5','ust_15':'Üst 1.5','ust_25':'Üst 2.5','ust_35':'Üst 3.5','ust_45':'Üst 4.5','ust_55':'Üst 5.5','alt_15':'Alt 1.5','alt_25':'Alt 2.5','iy_ust_05':'1Y Üst 0.5','iy_ust_15':'1Y Üst 1.5','iy_ust_25':'1Y Üst 2.5','ms1':'MS 1','ms2':'MS 2','msx':'MS X','kgs':'KGS','other':'Diğer'};
+  setTbl('pickTbl','SEÇİM TİPİ',patternHTML(groupBy(fin,c=>c.pickType?pm[c.pickType]||c.pickType:null)));
+
+  // Minute
+  const minRanges=[{lbl:"Maç öncesi",fn:c=>c.betMinute===0},{lbl:"1–15'",fn:c=>c.betMinute>0&&c.betMinute<=15},{lbl:"16–30'",fn:c=>c.betMinute>15&&c.betMinute<=30},{lbl:"31–45'",fn:c=>c.betMinute>30&&c.betMinute<=45},{lbl:"46–60'",fn:c=>c.betMinute>45&&c.betMinute<=60},{lbl:"61–75'",fn:c=>c.betMinute>60&&c.betMinute<=75},{lbl:"76–90'",fn:c=>c.betMinute>75}];
+  const withMin=fin.filter(c=>c.betMinute!=null);
+  const minRows=withMin.length?minRanges.map(r=>{const h=withMin.filter(r.fn);if(!h.length)return'';const w=h.filter(c=>c.outcome==='win').length,rate=Math.round(w/h.length*100),rc=rate>=65?'rg':rate>=45?'rm':'rb';return`<tr><td>${r.lbl}</td><td style="color:var(--grn)">${w}</td><td style="color:var(--red)">${h.length-w}</td><td class="${rc}"><strong>${rate}%</strong></td></tr>`;}).join(''):'';
+  setTbl('minTbl','BAHİS DAKİKASI',minRows);
+
+  // HT goals
+  setTbl('htTbl','1. DEVRE GOL',patternHTML(groupBy(fin.filter(c=>c.htGoals!=null),c=>`${c.htGoals} gol`)));
+  // 2nd half goals
+  setTbl('ftGoalsTbl','2. DEVRE GOL',patternHTML(groupBy(e.filter(c=>c.ftGoals2!=null),c=>`${c.ftGoals2} gol`)));
+  // Total goals
+  setTbl('totalGoalsTbl','TOPLAM GOL',patternHTML(groupBy(fin.filter(c=>c.totalGoals!=null),c=>`${c.totalGoals} gol`)));
+  // Thresh diff
+  const thG=groupBy(fin.filter(c=>c.threshDiff!=null),c=>c.threshDiff>0?`+${c.threshDiff} fazla`:c.threshDiff===0?'Tam eşik':`${c.threshDiff} eksik`);
+  const thRows=Object.entries(thG).sort((a,b)=>{const getV=k=>k.startsWith('+')?parseFloat(k):k==='Tam eşik'?0:parseFloat(k);return getV(b[0])-getV(a[0]);}).map(([k,d])=>{const t=d.w+d.l,r=Math.round(d.w/t*100),rc=r>=65?'rg':r>=45?'rm':'rb';return`<tr><td>${k}</td><td style="color:var(--grn)">${d.w}</td><td style="color:var(--red)">${d.l}</td><td class="${rc}"><strong>${r}%</strong></td></tr>`;}).join('');
+  setTbl('threshTbl','EŞİK FARKI',thRows);
+}
+
+function renderCombinePattern(e){
+  const el=document.getElementById('combineAnaliz');if(!el)return;
+  const pm2={'ust_05':'Üst 0.5','ust_15':'Üst 1.5','ust_25':'Üst 2.5','ust_35':'Üst 3.5','ust_45':'Üst 4.5','ust_55':'Üst 5.5','iy_ust_05':'1Y Üst 0.5','iy_ust_15':'1Y Üst 1.5','iy_ust_25':'1Y Üst 2.5'};
+
+  // All single factors ranked
+  const allFactors=[];
+  const addFactors=(keyFn,icon,color)=>{
+    const g=groupBy(e,keyFn);
+    Object.entries(g).filter(([k,d])=>d.w+d.l>=2).forEach(([k,d])=>{
+      const r=Math.round(d.w/(d.w+d.l)*100);
+      allFactors.push({label:k,rate:r,count:d.w+d.l,w:d.w,l:d.l,icon,color});
+    });
+  };
+  addFactors(c=>c.hourRuler?`${c.hourRuler} Saati`:null,'🪐','var(--gold)');
+  addFactors(c=>c.moonSign?`Ay ${c.moonSign}`:null,'🌙','var(--pur)');
+  addFactors(c=>c.phase,'🌒','var(--blu)');
+  addFactors(c=>c.moonAspType==='good'?'Ay Uyumlu Aspekt':c.moonAspType==='bad'?'Ay Gerilimli Aspekt':'Ay Nötr','⚹','var(--tx2)');
+  addFactors(c=>c.bestMAStr,'☽','var(--pur)');
+  addFactors(c=>c.moonAspOrbRange,'🎯','var(--gold2)');
+  addFactors(c=>c.jupAspStr,'♃','var(--gold)');
+  addFactors(c=>c.jupAspOrbRange,'🎯','var(--gold)');
+  addFactors(c=>c.satAspStr,'♄','var(--red2)');
+  addFactors(c=>c.marsAspStr,'♂','var(--red2)');
+  addFactors(c=>c.moonDig?`Ay ${c.moonDig}`:null,'⚡','var(--gold2)');
+  addFactors(c=>c.moonHouse?`Ay ${c.moonHouse}. Ev`:null,'🏠','var(--blu)');
+  addFactors(c=>c.jupHouse?`♃ ${c.jupHouse}. Ev`:null,'🏠','var(--gold)');
+  addFactors(c=>c.voc?'VOC Aktif':'VOC Değil','⚠','var(--pur)');
+  addFactors(c=>c.timeBlock,'⏰','var(--tx2)');
+  addFactors(c=>c.pickType?pm2[c.pickType]||c.pickType:null,'⚽','var(--grn)');
+  addFactors(c=>c.odds<1.5?'Oran <1.5':c.odds<2?'Oran 1.5-2.0':c.odds<2.5?'Oran 2.0-2.5':c.odds<3?'Oran 2.5-3.0':'Oran 3.0+','📊','var(--tx2)');
+  addFactors(c=>{const r=c.retroList.filter(p=>['MERCURY','SATURN','MARS','JUPITER'].includes(p)).map(p=>PLANET_TR[p]+' R').join(', ');return r||'Retrograde Yok';},'🔄','var(--mt)');
+  addFactors(c=>c.league||null,'🏟','var(--tx2)');
+
+  const wins=allFactors.filter(f=>f.rate>=60).sort((a,b)=>b.rate-a.rate);
+  const losses=allFactors.filter(f=>f.rate<40).sort((a,b)=>a.rate-b.rate);
+
+  function comboTbl(g,minCount=2){
+    return Object.entries(g).filter(([k,d])=>d.w+d.l>=minCount)
+      .sort((a,b)=>(b[1].w/(b[1].w+b[1].l))-(a[1].w/(a[1].w+a[1].l)))
+      .slice(0,8)
+      .map(([k,d])=>{const t=d.w+d.l,r=Math.round(d.w/t*100),rc=r>=65?'rg':r>=45?'rm':'rb';
+        return`<tr><td style="font-size:10px">${k}</td><td style="color:var(--grn)">${d.w}</td><td style="color:var(--red)">${d.l}</td><td class="${rc}"><strong>${r}%</strong></td></tr>`;
+      }).join('');
+  }
+
+  const combos=[
+    {title:'⚶ GEZEGEN + AY BURCU',g:groupBy(e,c=>`${c.hourRuler||'?'} + Ay ${c.moonSign||'?'}`)},
+    {title:'⚶ GEZEGEN + AY FAZI',g:groupBy(e,c=>`${c.hourRuler||'?'} + ${c.phase||'?'}`)},
+    {title:'⚶ GEZEGEN + SAAT BLOĞU',g:groupBy(e,c=>`${c.hourRuler||'?'} + ${c.timeBlock||'?'}`)},
+    {title:'🌙 AY BURCU + ASPEKT TİPİ',g:groupBy(e,c=>`Ay ${c.moonSign||'?'} + ${c.moonAspType==='good'?'Uyumlu':c.moonAspType==='bad'?'Gerilimli':'Nötr'}`)},
+    {title:'🌙 AY BURCU + AY FAZI',g:groupBy(e,c=>`Ay ${c.moonSign||'?'} + ${c.phase||'?'}`)},
+    {title:'⚹ AY ASPEKTİ + ORB',g:groupBy(e,c=>`${c.bestMAStr} (${c.moonAspOrbRange})`)},
+    {title:'♃ JÜPİTER ASPEKTİ + ORB',g:groupBy(e,c=>`${c.jupAspStr} (${c.jupAspOrbRange})`)},
+    {title:'⚡ AY DİGNİTY + GEZEGEN',g:groupBy(e,c=>`Ay ${c.moonDig||'?'} + ${c.hourRuler||'?'}`)},
+    {title:'⚠ VOC + GEZEGEN SAATİ',g:groupBy(e,c=>`${c.voc?'VOC':'Normal'} + ${c.hourRuler||'?'}`)},
+    {title:'⚽ SEÇİM + ORAN ARALIĞI',g:groupBy(e,c=>{const pt=c.pickType?pm2[c.pickType]||c.pickType:'?';const or=c.odds<2?'<2.0':c.odds<3?'2-3':'3+';return`${pt} + ${or}`;})},
+    {title:'🏟 LİG + SEÇİM TİPİ',g:groupBy(e,c=>`${(c.league||'?').substring(0,15)} + ${c.pickType?pm2[c.pickType]||c.pickType:'?'}`)},
+    {title:'⏰ SAAT BLOĞU + AY BURCU',g:groupBy(e,c=>`${c.timeBlock||'?'} + Ay ${c.moonSign||'?'}`)},
+    {title:'🔄 RETROGRADE + GEZEGEN SAATİ',g:groupBy(e,c=>{const r=c.retroList.filter(p=>['MERCURY','SATURN','MARS'].includes(p)).map(p=>PLANET_TR[p]+' R').join('+');return`${r||'Ret.Yok'} + ${c.hourRuler||'?'}`;})},
+  ];
+
+  el.innerHTML=`
+    <div style="margin-bottom:16px">
+      <div style="font-family:Cinzel,serif;font-size:9px;color:var(--grn);letter-spacing:3px;margin-bottom:8px">✦ EN GÜÇLÜ KAZANMA KOŞULLARI (Tüm faktörler)</div>
+      ${wins.slice(0,12).map(f=>`
+        <div style="display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04)">
+          <span style="font-size:13px">${f.icon}</span>
+          <span style="flex:1;font-size:11px;color:${f.color}">${f.label}</span>
+          <span style="font-size:9px;color:var(--mt)">${f.count}x</span>
+          <div style="width:40px;background:var(--br);border-radius:3px;height:4px;overflow:hidden"><div style="width:${f.rate}%;height:100%;background:var(--grn);border-radius:3px"></div></div>
+          <span style="font-family:Cinzel,serif;font-size:12px;color:var(--grn);font-weight:600;min-width:32px;text-align:right">${f.rate}%</span>
+        </div>`).join('')}
+    </div>
+
+    <div style="margin-bottom:16px">
+      <div style="font-family:Cinzel,serif;font-size:9px;color:var(--red2);letter-spacing:3px;margin-bottom:8px">✗ EN GÜÇLÜ KAYIP KOŞULLARI</div>
+      ${losses.slice(0,10).map(f=>`
+        <div style="display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04)">
+          <span style="font-size:13px">${f.icon}</span>
+          <span style="flex:1;font-size:11px;color:${f.color}">${f.label}</span>
+          <span style="font-size:9px;color:var(--mt)">${f.count}x</span>
+          <div style="width:40px;background:var(--br);border-radius:3px;height:4px;overflow:hidden"><div style="width:${f.rate}%;height:100%;background:var(--red);border-radius:3px"></div></div>
+          <span style="font-family:Cinzel,serif;font-size:12px;color:var(--red2);font-weight:600;min-width:32px;text-align:right">${f.rate}%</span>
+        </div>`).join('')}
+    </div>
+
+    ${combos.map(c=>`
+      <div style="margin-bottom:14px">
+        <div style="font-family:Cinzel,serif;font-size:9px;color:var(--gold);letter-spacing:3px;margin-bottom:6px">${c.title}</div>
+        <table class="htbl"><tr><th>KOMBİNASYON</th><th>K</th><th>K</th><th>%</th></tr>${comboTbl(c.g)}</table>
+      </div>`).join('')}
+  `;
+}
+
+
+// ================================================================
+// GÖK YÜZÜ
+// ================================================================
+function refreshSkyMap(){
+  const now=new Date();const {lat,lon,tz}=state.location;
+  const jd=toJD(now),planets=getAllPlanets(now),houses=calcHouses(jd,lat,lon),aspects=getAspects(planets),phase=moonPhase(jd);
+  const pE=Object.entries(planets).filter(([k])=>k!=='SOUTH_NODE');
+  document.getElementById('skyMapEl').innerHTML=`<div class="sky-panel">
+    <div class="sky-grid">${pE.map(([k,v])=>{const s=lonToSign(v.lon),dig=PLANET_DIGNITY[k]?getPlanetDignity(k,v.lon):null;
+      return`<div><div style="font-family:Cinzel,serif;font-size:9px;color:var(--gold);margin-bottom:3px">${PLANET_SYM[k]||''} ${PLANET_TR[k]||k}${v.retro?' <span style="color:var(--red);font-size:8px">R</span>':''}</div>
+      <div style="font-size:11px;color:var(--tx2);display:flex;justify-content:space-between">${s.sign} ${parseFloat(s.deg).toFixed(1)}°${dig&&dig.status!=='Normal'?`<span style="color:${dig.score>0?'var(--grn)':'var(--red)'};">${dig.status}</span>`:''}</div></div>`;}).join('')}
+    </div>
+    <div style="margin-top:9px;padding-top:7px;border-top:1px solid var(--br);font-size:11px;color:var(--tx2)">
+      ASC: <span style="color:var(--gold)">${lonToSign(houses.asc).sign} ${parseFloat(lonToSign(houses.asc).deg).toFixed(1)}°</span> &nbsp;|&nbsp;
+      MC: <span style="color:var(--gold)">${lonToSign(houses.mc).sign} ${parseFloat(lonToSign(houses.mc).deg).toFixed(1)}°</span> &nbsp;|&nbsp;
+      Ay: <span style="color:var(--gold)">${phase.name} (${phase.age}g)</span>
+    </div></div>`;
+
+  const aT=document.getElementById('aspTbl');
+  aT.innerHTML='<tr><th>GEZEGEN 1</th><th>ASPEKT</th><th>GEZEGEN 2</th><th>ORB</th></tr>';
+  aspects.sort((a,b)=>parseFloat(a.orb)-parseFloat(b.orb)).forEach(a=>{
+    const tc=a.type==='good'?'rg':a.type==='bad'?'rb':'rm';
+    aT.innerHTML+=`<tr><td>${PLANET_SYM[a.p1]||''} ${PLANET_TR[a.p1]||a.p1}</td><td class="${tc}">${a.sym} ${a.name}</td><td>${PLANET_SYM[a.p2]||''} ${PLANET_TR[a.p2]||a.p2}</td><td style="color:var(--mt)">${a.orb}°</td></tr>`;
+  });
+
+  const hT=document.getElementById('houseTbl');
+  hT.innerHTML='<tr><th>EV</th><th>BURÇ</th><th>GEZEGENLERİ</th></tr>';
+  houses.cusps.forEach((cusp,i)=>{
+    const s=lonToSign(cusp);
+    const inH=pE.filter(([k,v])=>getPlanetHouse(v.lon,houses.cusps)===i+1).map(([k])=>(PLANET_SYM[k]||'')+(PLANET_TR[k]||k)).join(', ');
+    hT.innerHTML+=`<tr><td style="color:var(--gold);font-family:Cinzel,serif">${i+1}.</td><td>${s.sign} ${parseFloat(s.deg).toFixed(0)}°</td><td style="font-size:10px;color:var(--tx2)">${inH||'—'}</td></tr>`;
+  });
+
+  const dT=document.getElementById('dignTbl');
+  dT.innerHTML='<tr><th>GEZEGEN</th><th>BURÇ</th><th>DURUM</th><th>SKOR</th></tr>';
+  Object.entries(PLANET_DIGNITY).forEach(([k])=>{
+    if(!planets[k])return;
+    const s=lonToSign(planets[k].lon),d=getPlanetDignity(k,planets[k].lon);
+    const dc=d.score>0?'rg':d.score<0?'rb':'rm';
+    dT.innerHTML+=`<tr><td>${PLANET_SYM[k]||''} ${PLANET_TR[k]||k}${planets[k].retro?' R':''}</td><td>${s.sign} ${parseFloat(s.deg).toFixed(0)}°</td><td class="${dc}">${d.status}</td><td class="${dc}">${d.score>0?'+'+d.score:d.score}</td></tr>`;
+  });
+}
+
+// ================================================================
+// AYARLAR
+// ================================================================
+function loadSettings(){
+  document.getElementById('s_city').value=state.location.city;
+  document.getElementById('s_lat').value=state.location.lat;
+  document.getElementById('s_lon').value=state.location.lon;
+  document.getElementById('s_tz').value=state.location.tz;
+  document.getElementById('s_kasa').value=state.kasa||'';
+  if(state.apiKey)document.getElementById('apiKeyInput').value=state.apiKey;
+  document.getElementById('apiStatus').textContent=state.apiKey?'Ayarlandı ✓':'Ayarlanmamış';
+  Object.keys(state.settings).forEach(k=>{const t=document.getElementById('tog_'+k);if(t)t.className='tog '+(state.settings[k]?'on':'');});
+}
+
+function getGPS(){
+  if(!navigator.geolocation){showToast('GPS desteklenmiyor','red');return;}
+  showToast('GPS alınıyor...','');
+  navigator.geolocation.getCurrentPosition(pos=>{
+    const lat=pos.coords.latitude,lon=pos.coords.longitude,tz=Math.round(lon/15);
+    document.getElementById('s_lat').value=lat.toFixed(4);
+    document.getElementById('s_lon').value=lon.toFixed(4);
+    document.getElementById('s_tz').value=tz;
+    showToast(`GPS: ${lat.toFixed(2)}°, ${lon.toFixed(2)}°`,'green');
+  },err=>showToast('GPS hatası: '+err.message,'red'));
+}
+
+function saveLocation(){state.location={city:document.getElementById('s_city').value||'Sakarya',lat:parseFloat(document.getElementById('s_lat').value)||40.74,lon:parseFloat(document.getElementById('s_lon').value)||30.40,tz:parseFloat(document.getElementById('s_tz').value)||3};saveState();showToast('Konum kaydedildi!','green');}
+function saveKasa(){
+  const val=parseFloat(document.getElementById('s_kasa').value);
+  if(isNaN(val)||val<0){showToast('Geçerli bir miktar girin!','red');return;}
+  state.kasa=val;
+  saveState();
+  updateKasa();
+  showToast('Kasa: '+val.toLocaleString('tr')+'₺ ayarlandı','green');
+}
+function saveApiKey(){state.apiKey=document.getElementById('apiKeyInput').value.trim();saveState();document.getElementById('apiStatus').textContent=state.apiKey?'Ayarlandı ✓':'Ayarlanmamış';showToast('API kaydedildi!','green');}
+function toggleSetting(k){state.settings[k]=!state.settings[k];const t=document.getElementById('tog_'+k);if(t)t.className='tog '+(state.settings[k]?'on':'');saveState();}
+function clearAll(){if(!confirm('Tüm kuponlar silinecek!'))return;state.coupons=[];state.kasa=0;saveState();refreshCouponList();showToast('Silindi','red');}
+
+function resetAndReload(){
+  if(!confirm('localStorage tamamen sıfırlanacak ve tüm kuponlar yeniden yüklenecek. Onaylıyor musun?'))return;
+  // Clear ALL localStorage keys
+  const keys=Object.keys(localStorage);
+  keys.forEach(k=>localStorage.removeItem(k));
+  showToast('Sıfırlandı! Yeniden yükleniyor...','green');
+  setTimeout(()=>location.reload(),1000);
+}
+function toggleCard(id,aId){const el=document.getElementById(id),isH=el.style.display==='none';el.style.display=isH?'block':'none';const a=document.getElementById(aId);if(a)a.textContent=isH?'▴':'▾';}
+function showToast(msg,type=''){const t=document.getElementById('toast');t.textContent=msg;t.className=`toast ${type} show`;setTimeout(()=>t.classList.remove('show'),2500);}
+function closeModal(){document.getElementById('couponModal')?.classList.remove('open');}
+
+// ================================================================
+// INIT
+// ================================================================
+// Clear old cache markers
+  ['semavi_loaded_v6','semavi_loaded_v5','semavi_loaded_v4','semavi_loaded_v3','semavi_loaded_v2'].forEach(k=>localStorage.removeItem(k));
+  loadState();if(!state.apiKey){state.apiKey='AQ.Ab8RN6LMchp-QmVmpb27_AreqzcKcWRdF5cPyCxQlihsPZg3Cg';saveState();}loadSettings();updatePQ();refreshOracle();refreshCouponList();
+setInterval(()=>{if(document.getElementById('page-oracle').classList.contains('active'))refreshOracle();},60000);
+</script>
+
+
+
+
+<script>
+(function(){
+  const SIGNS=['Koç','Boğa','İkizler','Yengeç','Aslan','Başak','Terazi','Akrep','Yay','Oğlak','Kova','Balık'];
+  const CHALDEAN=['Saturn','Sun','Moon','Mars','Mercury','Jupiter','Venus'];
+  const DAY_RULERS=['Sun','Moon','Mars','Mercury','Jupiter','Venus','Saturn'];
+  function toJD(d){const y=d.getUTCFullYear(),m=d.getUTCMonth()+1,dd=d.getUTCDate(),h=d.getUTCHours()+d.getUTCMinutes()/60;let Y=y,M=m;if(M<=2){Y--;M+=12;}const A=Math.floor(Y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(Y+4716))+Math.floor(30.6001*(M+1))+dd+h/24+B-1524.5;}
+  function norm(x){return((x%360)+360)%360;}
+  const R=Math.PI/180;
+  function sunLon(jd){const n=jd-2451545,L=norm(280.46646+0.9856474*n),g=norm(357.52911+0.9856003*n)*R;return norm(L+1.914602*Math.sin(g)+0.019993*Math.sin(2*g));}
+  function moonLon(jd){const T=(jd-2451545)/36525;let L=norm(218.3164477+481267.88123421*T);const D=norm(297.8501921+445267.1114034*T),Mp=norm(134.9633964+477198.8675055*T),M2=norm(357.5291092+35999.0502909*T),F=norm(93.2720950+483202.0175233*T);return norm(L+6.288774*Math.sin(Mp*R)+1.274027*Math.sin((2*D-Mp)*R)+0.658314*Math.sin(2*D*R)+0.213618*Math.sin(2*Mp*R)-0.185116*Math.sin(M2*R)-0.114332*Math.sin(2*F*R));}
+  function mercLon(jd){const T=(jd-2451545)/36525,L=norm(252.250906+149472.6746358*T);return norm(L+6.74*Math.sin(L*Math.PI/180));}
+  function venLon(jd){const T=(jd-2451545)/36525,L=norm(181.979801+58517.8156760*T);return norm(L+0.772*Math.sin(2*L*Math.PI/180));}
+  function marsLon(jd){const T=(jd-2451545)/36525,L=norm(355.433275+19140.2993313*T),g=norm(19.387+19140.30*T)*Math.PI/180;return norm(L+10.691*Math.sin(g)+0.623*Math.sin(2*g));}
+  function jupLon(jd){const T=(jd-2451545)/36525,L=norm(34.351519+3034.9056606*T),g=norm(19.895+1222.114*T)*Math.PI/180;return norm(L+5.55*Math.sin(g));}
+  function satLon(jd){const T=(jd-2451545)/36525,L=norm(50.077444+1222.1138488*T),g=norm(316.967+1222.114*T)*Math.PI/180;return norm(L+6.25*Math.sin(g));}
+  function moonPhase(jd){const age=(norm(297.8501921+445267.1114034*((jd-2451545)/36525))/360)*29.53;if(age<1.85)return'Yeni Ay';if(age<7.38)return'Büyüyen Hilal';if(age<11.08)return'İlk Dördün';if(age<14.77)return'Büyüyen Dolunay';if(age<18.46)return'Dolunay';if(age<22.15)return'Küçülen Kamb.';if(age<25.84)return'Son Dördün';return'Küçülen Hilal';}
+  function getSunrise(date,lat,lon,tz){const jd=toJD(new Date(date.getFullYear(),date.getMonth(),date.getDate(),12-tz)),sL=sunLon(jd)*R,decl=Math.asin(Math.sin(23.44*R)*Math.sin(sL)),latR=lat*R,cosH=(-Math.sin(-0.833*R)-Math.sin(latR)*Math.sin(decl))/(Math.cos(latR)*Math.cos(decl));if(Math.abs(cosH)>1)return{sunrise:6,sunset:20};const H=Math.acos(cosH)/R,eq=lon/15-tz;return{sunrise:12-H/15+eq,sunset:12+H/15+eq};}
+  function getChaldean(date,lat,lon,tz){const{sunrise,sunset}=getSunrise(date,lat,lon,tz),nowH=date.getHours()+date.getMinutes()/60,dw=date.getDay(),drIdx=CHALDEAN.findIndex(p=>p.toLowerCase()===DAY_RULERS[dw].toLowerCase());let hn;const dl=(sunset-sunrise)/12,nl=(24-(sunset-sunrise))/12;if(nowH>=sunrise&&nowH<sunset)hn=Math.floor((nowH-sunrise)/dl);else if(nowH>=sunset)hn=12+Math.floor((nowH-sunset)/nl);else hn=12+Math.floor((nowH-(sunset-24))/nl);return CHALDEAN[(drIdx+Math.max(0,Math.min(23,hn)))%7];}
+  function lonToSign(lon){return SIGNS[Math.floor(lon/30)];}
+
+  const RAW=[{"match": "Club Juventud Italiana - Tecnico Universitario", "league": "Copa", "pick": "1Y Üst 1.5", "odds": 3.1, "amount": 1580, "time": "00:37", "date": "2026-05-30T00:37:00", "outcome": "loss", "finalScore": "1:0", "htScore": "1:0", "totalGoals": 1, "pickType": "iy_ust_15", "threshDiff": -0.5}, {"match": "Drogheda United - Waterford", "league": "Premier Division", "pick": "Üst 5.5", "odds": 2.7, "amount": 1080, "time": "23:29", "date": "2026-05-29T23:29:00", "outcome": "loss", "finalScore": "3:3", "htScore": "2:1", "totalGoals": 6, "pickType": "ust_55", "threshDiff": 0.5}, {"match": "Shamrock Rovers - St. Patricks Athletic", "league": "Premier Division", "pick": "Üst 1.5", "odds": 3.7, "amount": 935, "time": "22:52", "date": "2026-05-29T22:52:00", "outcome": "loss", "finalScore": "1:0", "htScore": "1:0", "totalGoals": 1, "pickType": "ust_15", "threshDiff": -0.5}, {"match": "Valur Reykjavik FC (K) - Thentur Reykjavik (K)", "league": "Urvalsdeild Kadınlar", "pick": "Üst 2.5", "odds": 3.6, "amount": 925, "time": "22:07", "date": "2026-05-29T22:07:00", "outcome": "loss", "finalScore": "0:1", "htScore": "0:1", "totalGoals": 1, "pickType": "ust_25", "threshDiff": -1.5}, {"match": "SE Palmeiras - Atletico Junior Barranquilla", "league": "Copa Libertadores", "pick": "1Y Üst 1.5", "odds": 2.0, "amount": 3000, "time": "01:24", "date": "2026-05-29T01:24:00", "outcome": "win", "finalScore": "4:1", "htScore": "3:1", "totalGoals": 5, "pickType": "iy_ust_15", "threshDiff": 1.5}, {"match": "Cerro Porteno - Sporting Cristal", "league": "Copa Libertadores", "pick": "Üst 2.5", "odds": 1.89, "amount": 2000, "time": "01:00", "date": "2026-05-29T01:00:00", "outcome": "loss", "finalScore": "2:0", "htScore": "0:0", "totalGoals": 2, "pickType": "ust_25", "threshDiff": -0.5}, {"match": "Ferroviaria Araraquara SP (K) - Uniao Desportiva Alagoana (K)", "league": "Copa do Brasil Kadınlar", "pick": "Üst 8", "odds": 2.4, "amount": 2000, "time": "00:40", "date": "2026-05-29T00:40:00", "outcome": "pending", "finalScore": "8:0", "htScore": "5:0", "totalGoals": 8, "pickType": "other", "threshDiff": 0}, {"match": "CA Piauiense (K) - Santos (K)", "league": "Copa do Brasil Kadınlar", "pick": "Üst 2.5", "odds": 1.89, "amount": 2000, "time": "00:38", "date": "2026-05-28T23:30:00", "outcome": "loss", "finalScore": "1:1", "htScore": "0:0", "totalGoals": 2, "pickType": "ust_25", "threshDiff": -0.5}, {"match": "CD Real Santander (K) - Once Caldas (K)", "league": "LFP Kadınlar", "pick": "Üst 0.5", "odds": 2.35, "amount": 2000, "time": "00:38", "date": "2026-05-28T23:00:00", "outcome": "loss", "finalScore": "0:0", "htScore": "0:0", "totalGoals": 0, "pickType": "ust_05", "threshDiff": -0.5}, {"match": "CA Piauiense (K) - Santos (K)", "league": "Copa do Brasil Kadınlar", "pick": "Üst 2.5", "odds": 2.42, "amount": 500, "time": "00:20", "date": "2026-05-28T22:40:00", "outcome": "loss", "finalScore": "1:1", "htScore": "0:0", "totalGoals": 2, "pickType": "ust_25", "threshDiff": -0.5}, {"match": "Wuhan Three Towns FC B - Guangdong Mingtu", "league": "Lig 2", "pick": "Üst 1", "odds": 5.2, "amount": 200, "time": "16:02", "date": "2026-05-27T16:02:00", "outcome": "pending", "finalScore": "0:1", "htScore": "0:0", "totalGoals": 1, "pickType": "other", "threshDiff": 0}, {"match": "FC Elva - JK Tallinna Kalev", "league": "Esiliiga", "pick": "1Y Üst 0.5", "odds": 1.93, "amount": 870, "time": "15:00", "date": "2026-05-24T15:00:00", "outcome": "win", "finalScore": "3:1", "htScore": "1:1", "totalGoals": 4, "pickType": "iy_ust_05", "threshDiff": 0.5}, {"match": "FK Aresa Lyuban - Starye Dorogi", "league": "2. Lig", "pick": "Üst 2.5", "odds": 1.93, "amount": 850, "time": "14:05", "date": "2026-05-24T14:05:00", "outcome": "win", "finalScore": "2:1", "htScore": "1:1", "totalGoals": 3, "pickType": "ust_25", "threshDiff": 0.5}, {"match": "CIVO United - Karonga United FC", "league": "TNM Süper Ligi", "pick": "1Y Üst 0.5", "odds": 3.1, "amount": 850, "time": "15:30", "date": "2026-05-24T15:30:00", "outcome": "win", "finalScore": "0:1", "htScore": "0:1", "totalGoals": 1, "pickType": "iy_ust_05", "threshDiff": 0.5}, {"match": "FC Baranovichi - FC Neman Grodno", "league": "Vysshaya Liga", "pick": "1Y Üst 0.5", "odds": 2.18, "amount": 950, "time": "16:00", "date": "2026-05-24T16:00:00", "outcome": "win", "finalScore": "1:2", "htScore": "1:2", "totalGoals": 3, "pickType": "iy_ust_05", "threshDiff": 0.5}, {"match": "FK Podgorica - FK Berane", "league": "2. Lig", "pick": "1Y Üst 0.5", "odds": 2.3, "amount": 2000, "time": "18:30", "date": "2026-05-24T18:30:00", "outcome": "win", "finalScore": "3:1", "htScore": "1:1", "totalGoals": 4, "pickType": "iy_ust_05", "threshDiff": 0.5}, {"match": "ZNK Agram (K) - Dinamo Maksimir (K)", "league": "1.HNLZ Kadınlar", "pick": "1Y Üst 0.5", "odds": 1.9, "amount": 2000, "time": "19:00", "date": "2026-05-24T19:00:00", "outcome": "win", "finalScore": "2:0", "htScore": "2:0", "totalGoals": 2, "pickType": "iy_ust_05", "threshDiff": 0.5}, {"match": "JDFS Alberts - Skanstes SK", "league": "1. Liga", "pick": "Üst 3.5", "odds": 2.6, "amount": 1300, "time": "18:00", "date": "2026-05-24T18:00:00", "outcome": "win", "finalScore": "4:1", "htScore": "2:0", "totalGoals": 5, "pickType": "ust_35", "threshDiff": 0.5}, {"match": "OFK Igalo - Lovcen Cetinje", "league": "2. Lig", "pick": "Üst 4.5", "odds": 1.93, "amount": 1380, "time": "18:30", "date": "2026-05-24T18:30:00", "outcome": "win", "finalScore": "2:4", "htScore": "0:1", "totalGoals": 6, "pickType": "ust_45", "threshDiff": 1.5}, {"match": "CD Coria - Real Oviedo Vetusta", "league": "Segunda Federacion", "pick": "1Y Üst 1.5", "odds": 2.53, "amount": 664, "time": "20:00", "date": "2026-05-24T20:00:00", "outcome": "win", "finalScore": "3:0", "htScore": "2:0", "totalGoals": 3, "pickType": "iy_ust_15", "threshDiff": 0.5}, {"match": "Kansas City Current (K) - Portland Thorns (K)", "league": "NWSL Kadınlar", "pick": "Üst 3.5", "odds": 3.9, "amount": 1000, "time": "20:00", "date": "2026-05-24T20:00:00", "outcome": "win", "finalScore": "3:1", "htScore": "1:1", "totalGoals": 4, "pickType": "ust_35", "threshDiff": 0.5}, {"match": "AFK Csikszereda Miercurea Ciuc (K) - SSU Politehnica Timisoara (K)", "league": "Superliga Kadınlar", "pick": "Üst 5.5", "odds": 5.0, "amount": 200, "time": "13:00", "date": "2026-05-24T13:00:00", "outcome": "win", "finalScore": "4:2", "htScore": "1:2", "totalGoals": 6, "pickType": "ust_55", "threshDiff": 0.5}, {"match": "Kings Kuopio - KuPS Akatemia II", "league": "Kolmonen", "pick": "Üst 4.5", "odds": 1.91, "amount": 512, "time": "19:45", "date": "2026-05-27T19:45:00", "outcome": "win", "finalScore": "2:3", "htScore": "1:0", "totalGoals": 5, "pickType": "ust_45", "threshDiff": 0.5}, {"match": "Vinotinto FC Ecuador - Orense SC", "league": "Kupa", "pick": "1Y Üst 1.5", "odds": 2.55, "amount": 500, "time": "23:30", "date": "2026-05-27T23:30:00", "outcome": "win", "finalScore": "2:1", "htScore": "1:1", "totalGoals": 3, "pickType": "iy_ust_15", "threshDiff": 0.5}, {"match": "St. Croix SC - Minneapolis City SC", "league": "USL Lig 2", "pick": "1Y Üst 1.5", "odds": 2.18, "amount": 1011, "time": "03:00", "date": "2026-05-28T03:00:00", "outcome": "win", "finalScore": "1:4", "htScore": "1:1", "totalGoals": 5, "pickType": "iy_ust_15", "threshDiff": 0.5}, {"match": "Sport Racife - Fortaleza CE", "league": "Copa do Nordeste", "pick": "1Y Üst 0.5", "odds": 2.55, "amount": 1000, "time": "03:30", "date": "2026-05-28T03:30:00", "outcome": "win", "finalScore": "0:2", "htScore": "0:1", "totalGoals": 2, "pickType": "iy_ust_05", "threshDiff": 0.5}, {"match": "Sporting JAX - San Antonio FC", "league": "USL Şampiyonası", "pick": "Üst 7.5", "odds": 2.65, "amount": 1050, "time": "02:30", "date": "2026-05-28T02:30:00", "outcome": "win", "finalScore": "4:4", "htScore": "3:0", "totalGoals": 8, "pickType": "ust_75", "threshDiff": 0.5}, {"match": "FC Ilbirs - FC Abdish-Ata Kant", "league": "Premier Lig", "pick": "1Y Üst 1.5", "odds": 1.92, "amount": 600, "time": "17:30", "date": "2026-05-28T17:30:00", "outcome": "win", "finalScore": "1:1", "htScore": "1:1", "totalGoals": 2, "pickType": "iy_ust_15", "threshDiff": 0.5}, {"match": "FC Kaisar Kyzylorda - Elimai FC", "league": "Premier Lig", "pick": "Üst 4.5", "odds": 3.8, "amount": 250, "time": "17:00", "date": "2026-05-28T17:00:00", "outcome": "win", "finalScore": "2:3", "htScore": "1:1", "totalGoals": 5, "pickType": "ust_45", "threshDiff": 0.5}, {"match": "Fiorentina U20 - Parma Calcio 1913 U20", "league": "Campionato Primavera 1", "pick": "Üst 2.5", "odds": 3.15, "amount": 500, "time": "21:30", "date": "2026-05-28T21:30:00", "outcome": "win", "finalScore": "2:1", "htScore": "0:0", "totalGoals": 3, "pickType": "ust_25", "threshDiff": 0.5}, {"match": "Taroona FC (K) - South Hobart FC (K)", "league": "Tazmanya Süper Ligi Kadınlar", "pick": "1Y Üst 2.5", "odds": 3.55, "amount": 1000, "time": "11:30", "date": "2026-05-29T11:30:00", "outcome": "win", "finalScore": "4:2", "htScore": "2:1", "totalGoals": 6, "pickType": "iy_ust_25", "threshDiff": 0.5}, {"match": "Taroona FC (K) - South Hobart FC (K)", "league": "Tazmanya Süper Ligi Kadınlar", "pick": "1Y Üst 2", "odds": 2.5, "amount": 2000, "time": "11:30", "date": "2026-05-29T11:30:00", "outcome": "win", "finalScore": "4:2", "htScore": "2:1", "totalGoals": 6, "pickType": "iy_ust_15", "threshDiff": 0.5}, {"match": "Eltham Redbacks FC (K) - FC Clifton Hill (K)", "league": "Victoria Premier League Kadınlar", "pick": "Üst 3.5", "odds": 1.95, "amount": 2000, "time": "13:30", "date": "2026-05-29T13:30:00", "outcome": "win", "finalScore": "2:2", "htScore": "1:1", "totalGoals": 4, "pickType": "ust_35", "threshDiff": 0.5}, {"match": "Eltham Redbacks FC (K) - FC Clifton Hill (K)", "league": "Victoria Premier League Kadınlar", "pick": "Üst 3.5", "odds": 2.1, "amount": 900, "time": "13:30", "date": "2026-05-29T13:30:00", "outcome": "win", "finalScore": "2:2", "htScore": "1:1", "totalGoals": 4, "pickType": "ust_35", "threshDiff": 0.5}, {"match": "Casuarina FC - Hellenic AC", "league": "Kuzey Toprakları Premier Ligi", "pick": "Üst 4.5", "odds": 2.15, "amount": 2791, "time": "14:00", "date": "2026-05-29T14:00:00", "outcome": "win", "finalScore": "5:1", "htScore": "3:0", "totalGoals": 6, "pickType": "ust_45", "threshDiff": 1.5}, {"match": "Suhul Shire FC - Hadiya Hossana FC", "league": "Premier Lig", "pick": "Üst 1.5", "odds": 2.3, "amount": 2000, "time": "15:00", "date": "2026-05-29T15:00:00", "outcome": "win", "finalScore": "1:1", "htScore": "0:1", "totalGoals": 2, "pickType": "ust_15", "threshDiff": 0.5}, {"match": "Ita Mbong (K) - Louves Minproff (K)", "league": "Şampiyona Kadınlar", "pick": "Üst 0.5", "odds": 1.91, "amount": 760, "time": "16:00", "date": "2026-05-29T16:00:00", "outcome": "win", "finalScore": "0:1", "htScore": "0:0", "totalGoals": 1, "pickType": "ust_05", "threshDiff": 0.5}, {"match": "FK FAP Priboj - FK Graficar Beograd", "league": "1. Lig", "pick": "Üst 3.5", "odds": 2.75, "amount": 1000, "time": "18:00", "date": "2026-05-29T18:00:00", "outcome": "win", "finalScore": "3:1", "htScore": "1:0", "totalGoals": 4, "pickType": "ust_35", "threshDiff": 0.5}, {"match": "ES Hammam-Sousse - PS Sakiet Eddayer", "league": "Lig 2", "pick": "Üst 4.5", "odds": 3.9, "amount": 750, "time": "18:00", "date": "2026-05-29T18:00:00", "outcome": "win", "finalScore": "2:3", "htScore": "1:1", "totalGoals": 5, "pickType": "ust_45", "threshDiff": 0.5}, {"match": "MFK Frydek Mistek - RSM Hodonin-Sardice", "league": "3. Liga", "pick": "Üst 1.5", "odds": 1.87, "amount": 925, "time": "18:30", "date": "2026-05-29T18:30:00", "outcome": "win", "finalScore": "1:1", "htScore": "0:1", "totalGoals": 2, "pickType": "ust_15", "threshDiff": 0.5}, {"match": "IFK Berga - Solvesborgs GoIF", "league": "2. Division", "pick": "Üst 4.5", "odds": 3.5, "amount": 500, "time": "20:30", "date": "2026-05-29T20:30:00", "outcome": "win", "finalScore": "3:2", "htScore": "2:0", "totalGoals": 5, "pickType": "ust_45", "threshDiff": 0.5}, {"match": "FC Bulleen Lions (K) - Avondale Heights FC (K)", "league": "NPL Victoria Kadınlar", "pick": "Üst 4.5", "odds": 1.93, "amount": 1000, "time": "09:00", "date": "2026-05-30T09:00:00", "outcome": "win", "finalScore": "3:3", "htScore": "1:1", "totalGoals": 6, "pickType": "ust_45", "threshDiff": 1.5}, {"match": "Dulwich Hill U20 - Hills United U20", "league": "U20 FNSW One", "pick": "Üst 3.5", "odds": 2.27, "amount": 1190, "time": "12:20", "date": "2026-05-30T12:20:00", "outcome": "win", "finalScore": "0:4", "htScore": "0:2", "totalGoals": 4, "pickType": "ust_35", "threshDiff": 0.5}, {"match": "FC Modena U19 - UC Albinoleffe U19", "league": "Campionato Primavera 2", "pick": "Üst 4.5", "odds": 2.35, "amount": 1000, "time": "16:00", "date": "2026-05-30T16:00:00", "outcome": "win", "finalScore": "2:3", "htScore": "1:2", "totalGoals": 5, "pickType": "ust_45", "threshDiff": 0.5}, {"match": "Patriotas PR U20 - City London FC U20", "league": "U20 Campeonato Paranaense", "pick": "Üst 6.5", "odds": 3.33, "amount": 750, "time": "16:30", "date": "2026-05-30T16:30:00", "outcome": "win", "finalScore": "5:2", "htScore": "2:1", "totalGoals": 7, "pickType": "ust_65", "threshDiff": 0.5}, {"match": "CD Ferriolense - UD Arenal", "league": "Bölgesel Lig", "pick": "Üst 4.5", "odds": 2.15, "amount": 1258, "time": "19:50", "date": "2026-05-30T19:50:00", "outcome": "win", "finalScore": "2:3", "htScore": "1:0", "totalGoals": 5, "pickType": "ust_45", "threshDiff": 0.5}, {"match": "CODM Meknes - Olympique Dcheira", "league": "Bolota 1", "pick": "Üst 2.5", "odds": 1.62, "amount": 500, "time": "23:00", "date": "2026-06-01T23:00:00", "outcome": "win", "finalScore": "2:1", "htScore": "2:0", "totalGoals": 3, "pickType": "ust_25", "threshDiff": 0.5}, {"id": "6376719564", "match": "ID:6376719564", "league": "", "pick": "", "pickType": "unknown", "odds": 2.02, "amount": 500.0, "time": "00:56", "date": "2026-06-02T00:56:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6376710819", "match": "ID:6376710819", "league": "", "pick": "", "pickType": "unknown", "odds": 4.75, "amount": 310.0, "time": "00:49", "date": "2026-06-02T00:49:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6376683460", "match": "ID:6376683460", "league": "", "pick": "", "pickType": "unknown", "odds": 1.62, "amount": 500.0, "time": "00:27", "date": "2026-06-02T00:27:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6376663480", "match": "ID:6376663480", "league": "", "pick": "", "pickType": "unknown", "odds": 2.65, "amount": 300.0, "time": "00:12", "date": "2026-06-02T00:12:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6372003912", "match": "ID:6372003912", "league": "", "pick": "", "pickType": "unknown", "odds": 2.4, "amount": 1000.0, "time": "22:26", "date": "2026-05-30T22:26:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6372001397", "match": "ID:6372001397", "league": "", "pick": "", "pickType": "unknown", "odds": 1.84, "amount": 1000.0, "time": "22:25", "date": "2026-05-30T22:25:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6371961877", "match": "ID:6371961877", "league": "", "pick": "", "pickType": "unknown", "odds": 3.15, "amount": 705.0, "time": "22:06", "date": "2026-05-30T22:06:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6371865035", "match": "ID:6371865035", "league": "", "pick": "", "pickType": "unknown", "odds": 2.15, "amount": 1258.0, "time": "21:26", "date": "2026-05-30T21:26:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6371683178", "match": "ID:6371683178", "league": "", "pick": "", "pickType": "unknown", "odds": 3.51, "amount": 750.0, "time": "20:25", "date": "2026-05-30T20:25:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6371626604", "match": "ID:6371626604", "league": "", "pick": "", "pickType": "unknown", "odds": 3.5, "amount": 1000.0, "time": "20:06", "date": "2026-05-30T20:06:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6371588076", "match": "ID:6371588076", "league": "", "pick": "", "pickType": "unknown", "odds": 4.4, "amount": 750.0, "time": "19:56", "date": "2026-05-30T19:56:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6371496664", "match": "ID:6371496664", "league": "", "pick": "", "pickType": "unknown", "odds": 1.816, "amount": 998.0, "time": "19:22", "date": "2026-05-30T19:22:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6371208676", "match": "ID:6371208676", "league": "", "pick": "", "pickType": "unknown", "odds": 3.33, "amount": 750.0, "time": "18:13", "date": "2026-05-30T18:13:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6371195908", "match": "ID:6371195908", "league": "", "pick": "", "pickType": "unknown", "odds": 3.1, "amount": 750.0, "time": "18:10", "date": "2026-05-30T18:10:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6371144539", "match": "ID:6371144539", "league": "", "pick": "", "pickType": "unknown", "odds": 2.2, "amount": 850.0, "time": "17:55", "date": "2026-05-30T17:55:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6371119235", "match": "ID:6371119235", "league": "", "pick": "", "pickType": "unknown", "odds": 2.35, "amount": 1000.0, "time": "17:46", "date": "2026-05-30T17:46:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6370671977", "match": "ID:6370671977", "league": "", "pick": "", "pickType": "unknown", "odds": 3.1, "amount": 1000.0, "time": "15:12", "date": "2026-05-30T15:12:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6370638397", "match": "ID:6370638397", "league": "", "pick": "", "pickType": "unknown", "odds": 2.65, "amount": 1000.0, "time": "15:00", "date": "2026-05-30T15:00:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6370552959", "match": "ID:6370552959", "league": "", "pick": "", "pickType": "unknown", "odds": 2.85, "amount": 702.0, "time": "14:27", "date": "2026-05-30T14:27:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6370486266", "match": "ID:6370486266", "league": "", "pick": "", "pickType": "unknown", "odds": 2.27, "amount": 1190.0, "time": "14:00", "date": "2026-05-30T14:00:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6370350838", "match": "ID:6370350838", "league": "", "pick": "", "pickType": "unknown", "odds": 3.33, "amount": 1000.0, "time": "13:01", "date": "2026-05-30T13:01:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6370327282", "match": "ID:6370327282", "league": "", "pick": "", "pickType": "unknown", "odds": 3.33, "amount": 1000.0, "time": "12:50", "date": "2026-05-30T12:50:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6370307826", "match": "ID:6370307826", "league": "", "pick": "", "pickType": "unknown", "odds": 2.0, "amount": 1000.0, "time": "12:41", "date": "2026-05-30T12:41:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6370182140", "match": "ID:6370182140", "league": "", "pick": "", "pickType": "unknown", "odds": 2.1, "amount": 2000.0, "time": "11:41", "date": "2026-05-30T11:41:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6370181577", "match": "ID:6370181577", "league": "", "pick": "", "pickType": "unknown", "odds": 4.6, "amount": 1000.0, "time": "11:41", "date": "2026-05-30T11:41:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6370091184", "match": "ID:6370091184", "league": "", "pick": "", "pickType": "unknown", "odds": 3.55, "amount": 930.0, "time": "10:50", "date": "2026-05-30T10:50:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6370075383", "match": "ID:6370075383", "league": "", "pick": "", "pickType": "unknown", "odds": 1.93, "amount": 1000.0, "time": "10:40", "date": "2026-05-30T10:40:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6370023096", "match": "ID:6370023096", "league": "", "pick": "", "pickType": "unknown", "odds": 1.82, "amount": 900.0, "time": "10:07", "date": "2026-05-30T10:07:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6369421668", "match": "ID:6369421668", "league": "", "pick": "", "pickType": "unknown", "odds": 2.85, "amount": 2000.0, "time": "00:21", "date": "2026-05-30T00:21:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6369400630", "match": "ID:6369400630", "league": "", "pick": "", "pickType": "unknown", "odds": 3.1, "amount": 1500.0, "time": "00:07", "date": "2026-05-30T00:07:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6369387024", "match": "ID:6369387024", "league": "", "pick": "", "pickType": "unknown", "odds": 3.7, "amount": 1500.0, "time": "23:58", "date": "2026-05-29T23:58:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6369359589", "match": "ID:6369359589", "league": "", "pick": "", "pickType": "unknown", "odds": 2.42, "amount": 1500.0, "time": "23:40", "date": "2026-05-29T23:40:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6369341698", "match": "ID:6369341698", "league": "", "pick": "", "pickType": "unknown", "odds": 3.7, "amount": 1000.0, "time": "23:29", "date": "2026-05-29T23:29:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6369281327", "match": "ID:6369281327", "league": "", "pick": "", "pickType": "unknown", "odds": 3.6, "amount": 825.0, "time": "22:52", "date": "2026-05-29T22:52:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6369261597", "match": "ID:6369261597", "league": "", "pick": "", "pickType": "unknown", "odds": 2.6, "amount": 925.0, "time": "22:41", "date": "2026-05-29T22:41:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6369213876", "match": "ID:6369213876", "league": "", "pick": "", "pickType": "unknown", "odds": 3.5, "amount": 500.0, "time": "22:14", "date": "2026-05-29T22:14:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6369071836", "match": "ID:6369071836", "league": "", "pick": "", "pickType": "unknown", "odds": 2.5, "amount": 1500.0, "time": "21:08", "date": "2026-05-29T21:08:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6369034014", "match": "ID:6369034014", "league": "", "pick": "", "pickType": "unknown", "odds": 3.6, "amount": 500.0, "time": "20:52", "date": "2026-05-29T20:52:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6368968498", "match": "ID:6368968498", "league": "", "pick": "", "pickType": "unknown", "odds": 4.0, "amount": 729.0, "time": "20:18", "date": "2026-05-29T20:18:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6368941696", "match": "ID:6368941696", "league": "", "pick": "", "pickType": "unknown", "odds": 1.87, "amount": 925.0, "time": "20:05", "date": "2026-05-29T20:05:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6368921304", "match": "ID:6368921304", "league": "", "pick": "", "pickType": "unknown", "odds": 3.9, "amount": 750.0, "time": "19:56", "date": "2026-05-29T19:56:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6368882150", "match": "ID:6368882150", "league": "", "pick": "", "pickType": "unknown", "odds": 2.75, "amount": 1000.0, "time": "19:39", "date": "2026-05-29T19:39:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6368816426", "match": "ID:6368816426", "league": "", "pick": "", "pickType": "unknown", "odds": 4.1, "amount": 712.0, "time": "19:11", "date": "2026-05-29T19:11:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6368795991", "match": "ID:6368795991", "league": "", "pick": "", "pickType": "unknown", "odds": 2.18, "amount": 750.0, "time": "19:02", "date": "2026-05-29T19:02:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6368603465", "match": "ID:6368603465", "league": "", "pick": "", "pickType": "unknown", "odds": 1.91, "amount": 760.0, "time": "17:34", "date": "2026-05-29T17:34:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6368511193", "match": "ID:6368511193", "league": "", "pick": "", "pickType": "unknown", "odds": 3.6, "amount": 1000.0, "time": "16:52", "date": "2026-05-29T16:52:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6368493467", "match": "ID:6368493467", "league": "", "pick": "", "pickType": "unknown", "odds": 2.3, "amount": 2000.0, "time": "16:44", "date": "2026-05-29T16:44:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6368414455", "match": "ID:6368414455", "league": "", "pick": "", "pickType": "unknown", "odds": 2.07, "amount": 2701.0, "time": "16:05", "date": "2026-05-29T16:05:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6368368459", "match": "ID:6368368459", "league": "", "pick": "", "pickType": "unknown", "odds": 2.15, "amount": 2791.0, "time": "15:41", "date": "2026-05-29T15:41:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6368312874", "match": "ID:6368312874", "league": "", "pick": "", "pickType": "unknown", "odds": 2.1, "amount": 900.0, "time": "15:14", "date": "2026-05-29T15:14:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6368271414", "match": "ID:6368271414", "league": "", "pick": "", "pickType": "unknown", "odds": 2.25, "amount": 2000.0, "time": "14:55", "date": "2026-05-29T14:55:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6368259774", "match": "ID:6368259774", "league": "", "pick": "", "pickType": "unknown", "odds": 1.95, "amount": 2000.0, "time": "14:49", "date": "2026-05-29T14:49:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6368092238", "match": "ID:6368092238", "league": "", "pick": "", "pickType": "unknown", "odds": 2.5, "amount": 465.0, "time": "13:26", "date": "2026-05-29T13:26:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6368091682", "match": "ID:6368091682", "league": "", "pick": "", "pickType": "unknown", "odds": 15.0, "amount": 285.0, "time": "13:26", "date": "2026-05-29T13:26:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6368073448", "match": "ID:6368073448", "league": "", "pick": "", "pickType": "unknown", "odds": 3.55, "amount": 1500.0, "time": "13:16", "date": "2026-05-29T13:16:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6368053230", "match": "ID:6368053230", "league": "", "pick": "", "pickType": "unknown", "odds": 2.25, "amount": 1500.0, "time": "13:06", "date": "2026-05-29T13:06:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6367949471", "match": "ID:6367949471", "league": "", "pick": "", "pickType": "unknown", "odds": 1.95, "amount": 1550.0, "time": "12:07", "date": "2026-05-29T12:07:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6367931109", "match": "ID:6367931109", "league": "", "pick": "", "pickType": "unknown", "odds": 2.5, "amount": 2000.0, "time": "11:57", "date": "2026-05-29T11:57:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6367930010", "match": "ID:6367930010", "league": "", "pick": "", "pickType": "unknown", "odds": 3.55, "amount": 1000.0, "time": "11:57", "date": "2026-05-29T11:57:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6367897223", "match": "ID:6367897223", "league": "", "pick": "", "pickType": "unknown", "odds": 2.07, "amount": 2000.0, "time": "11:37", "date": "2026-05-29T11:37:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6367891945", "match": "ID:6367891945", "league": "", "pick": "", "pickType": "unknown", "odds": 2.07, "amount": 2000.0, "time": "11:34", "date": "2026-05-29T11:34:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6367333244", "match": "ID:6367333244", "league": "", "pick": "", "pickType": "unknown", "odds": 1.89, "amount": 2000.0, "time": "02:32", "date": "2026-05-29T02:32:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6367271049", "match": "ID:6367271049", "league": "", "pick": "", "pickType": "unknown", "odds": 2.42, "amount": 745.0, "time": "01:46", "date": "2026-05-29T01:46:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6367244316", "match": "ID:6367244316", "league": "", "pick": "", "pickType": "unknown", "odds": 2.0, "amount": 3000.0, "time": "01:25", "date": "2026-05-29T01:25:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6367243928", "match": "ID:6367243928", "league": "", "pick": "", "pickType": "unknown", "odds": 5.7, "amount": 1000.0, "time": "01:24", "date": "2026-05-29T01:24:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6367196294", "match": "ID:6367196294", "league": "", "pick": "", "pickType": "unknown", "odds": 3.5, "amount": 1000.0, "time": "00:52", "date": "2026-05-29T00:52:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6367175456", "match": "ID:6367175456", "league": "", "pick": "", "pickType": "unknown", "odds": 2.35, "amount": 2000.0, "time": "00:38", "date": "2026-05-29T00:38:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6367151022", "match": "ID:6367151022", "league": "", "pick": "", "pickType": "unknown", "odds": 2.42, "amount": 500.0, "time": "00:20", "date": "2026-05-29T00:20:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6367104591", "match": "ID:6367104591", "league": "", "pick": "", "pickType": "unknown", "odds": 3.05, "amount": 500.0, "time": "23:46", "date": "2026-05-28T23:46:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6367094561", "match": "ID:6367094561", "league": "", "pick": "", "pickType": "unknown", "odds": 9.5, "amount": 75.0, "time": "23:39", "date": "2026-05-28T23:39:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6367057939", "match": "ID:6367057939", "league": "", "pick": "", "pickType": "unknown", "odds": 3.15, "amount": 500.0, "time": "23:13", "date": "2026-05-28T23:13:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6367042381", "match": "ID:6367042381", "league": "", "pick": "", "pickType": "unknown", "odds": 2.15, "amount": 560.0, "time": "23:04", "date": "2026-05-28T23:04:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6366991088", "match": "ID:6366991088", "league": "", "pick": "", "pickType": "unknown", "odds": 2.53, "amount": 814.0, "time": "22:32", "date": "2026-05-28T22:32:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6366970590", "match": "ID:6366970590", "league": "", "pick": "", "pickType": "unknown", "odds": 2.9, "amount": 798.0, "time": "22:19", "date": "2026-05-28T22:19:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6366891898", "match": "ID:6366891898", "league": "", "pick": "", "pickType": "unknown", "odds": 2.02, "amount": 700.0, "time": "21:32", "date": "2026-05-28T21:32:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6366891197", "match": "ID:6366891197", "league": "", "pick": "", "pickType": "unknown", "odds": 4.6, "amount": 301.0, "time": "21:32", "date": "2026-05-28T21:32:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6366665700", "match": "ID:6366665700", "league": "", "pick": "", "pickType": "unknown", "odds": 1.95, "amount": 800.0, "time": "19:35", "date": "2026-05-28T19:35:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6366601616", "match": "ID:6366601616", "league": "", "pick": "", "pickType": "unknown", "odds": 1.5, "amount": 650.0, "time": "19:04", "date": "2026-05-28T19:04:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6366571707", "match": "ID:6366571707", "league": "", "pick": "", "pickType": "unknown", "odds": 3.8, "amount": 250.0, "time": "18:50", "date": "2026-05-28T18:50:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6366544518", "match": "ID:6366544518", "league": "", "pick": "", "pickType": "unknown", "odds": 6.0, "amount": 250.0, "time": "18:37", "date": "2026-05-28T18:37:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6366543731", "match": "ID:6366543731", "league": "", "pick": "", "pickType": "unknown", "odds": 2.02, "amount": 352.0, "time": "18:37", "date": "2026-05-28T18:37:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6366465427", "match": "ID:6366465427", "league": "", "pick": "", "pickType": "unknown", "odds": 1.92, "amount": 600.0, "time": "17:59", "date": "2026-05-28T17:59:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6366443858", "match": "ID:6366443858", "league": "", "pick": "", "pickType": "unknown", "odds": 3.55, "amount": 490.0, "time": "17:48", "date": "2026-05-28T17:48:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6365976300", "match": "ID:6365976300", "league": "", "pick": "", "pickType": "unknown", "odds": 2.9, "amount": 500.0, "time": "13:42", "date": "2026-05-28T13:42:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6365970466", "match": "ID:6365970466", "league": "", "pick": "", "pickType": "unknown", "odds": 3.25, "amount": 283.0, "time": "13:38", "date": "2026-05-28T13:38:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6365414892", "match": "ID:6365414892", "league": "", "pick": "", "pickType": "unknown", "odds": 2.65, "amount": 1050.0, "time": "04:20", "date": "2026-05-28T04:20:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6365402133", "match": "ID:6365402133", "league": "", "pick": "", "pickType": "unknown", "odds": 2.55, "amount": 1000.0, "time": "04:07", "date": "2026-05-28T04:07:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6365399801", "match": "ID:6365399801", "league": "", "pick": "", "pickType": "unknown", "odds": 2.5, "amount": 1000.0, "time": "04:05", "date": "2026-05-28T04:05:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6365363480", "match": "ID:6365363480", "league": "", "pick": "", "pickType": "unknown", "odds": 2.15, "amount": 1000.0, "time": "03:35", "date": "2026-05-28T03:35:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6365362004", "match": "ID:6365362004", "league": "", "pick": "", "pickType": "unknown", "odds": 2.18, "amount": 1011.0, "time": "03:34", "date": "2026-05-28T03:34:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6365236892", "match": "ID:6365236892", "league": "", "pick": "", "pickType": "unknown", "odds": 1.8, "amount": 1500.0, "time": "02:02", "date": "2026-05-28T02:02:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6365216007", "match": "ID:6365216007", "league": "", "pick": "", "pickType": "unknown", "odds": 3.25, "amount": 500.0, "time": "01:46", "date": "2026-05-28T01:46:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6365137882", "match": "ID:6365137882", "league": "", "pick": "", "pickType": "unknown", "odds": 3.1, "amount": 200.0, "time": "00:52", "date": "2026-05-28T00:52:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6365135293", "match": "ID:6365135293", "league": "", "pick": "", "pickType": "unknown", "odds": 5.4, "amount": 200.0, "time": "00:51", "date": "2026-05-28T00:51:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6365134377", "match": "ID:6365134377", "league": "", "pick": "", "pickType": "unknown", "odds": 2.35, "amount": 400.0, "time": "00:50", "date": "2026-05-28T00:50:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6365083904", "match": "ID:6365083904", "league": "", "pick": "", "pickType": "unknown", "odds": 2.11, "amount": 475.0, "time": "00:21", "date": "2026-05-28T00:21:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6365044415", "match": "ID:6365044415", "league": "", "pick": "", "pickType": "unknown", "odds": 2.5, "amount": 500.0, "time": "23:59", "date": "2026-05-27T23:59:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6365043568", "match": "ID:6365043568", "league": "", "pick": "", "pickType": "unknown", "odds": 2.55, "amount": 500.0, "time": "23:58", "date": "2026-05-27T23:58:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6364756262", "match": "ID:6364756262", "league": "", "pick": "", "pickType": "unknown", "odds": 1.91, "amount": 512.0, "time": "21:21", "date": "2026-05-27T21:21:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6364735805", "match": "ID:6364735805", "league": "", "pick": "", "pickType": "unknown", "odds": 1.38, "amount": 733.0, "time": "21:11", "date": "2026-05-27T21:11:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6364685180", "match": "ID:6364685180", "league": "", "pick": "", "pickType": "unknown", "odds": 3.9, "amount": 350.0, "time": "20:46", "date": "2026-05-27T20:46:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6364666791", "match": "ID:6364666791", "league": "", "pick": "", "pickType": "unknown", "odds": 2.9, "amount": 300.0, "time": "20:37", "date": "2026-05-27T20:37:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6364663345", "match": "ID:6364663345", "league": "", "pick": "", "pickType": "unknown", "odds": 2.12, "amount": 400.0, "time": "20:35", "date": "2026-05-27T20:35:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6364579395", "match": "ID:6364579395", "league": "", "pick": "", "pickType": "unknown", "odds": 4.0, "amount": 300.0, "time": "19:51", "date": "2026-05-27T19:51:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6364522398", "match": "ID:6364522398", "league": "", "pick": "", "pickType": "unknown", "odds": 5.0, "amount": 287.0, "time": "19:20", "date": "2026-05-27T19:20:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6364492270", "match": "ID:6364492270", "league": "", "pick": "", "pickType": "unknown", "odds": 2.55, "amount": 500.0, "time": "19:03", "date": "2026-05-27T19:03:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6364488513", "match": "ID:6364488513", "league": "", "pick": "", "pickType": "unknown", "odds": 2.53, "amount": 390.0, "time": "19:01", "date": "2026-05-27T19:01:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6364283850", "match": "ID:6364283850", "league": "", "pick": "", "pickType": "unknown", "odds": 5.4, "amount": 350.0, "time": "17:11", "date": "2026-05-27T17:11:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6364270477", "match": "ID:6364270477", "league": "", "pick": "", "pickType": "unknown", "odds": 2.35, "amount": 1000.0, "time": "17:05", "date": "2026-05-27T17:05:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6364245821", "match": "ID:6364245821", "league": "", "pick": "", "pickType": "unknown", "odds": 1.8, "amount": 806.0, "time": "16:51", "date": "2026-05-27T16:51:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6364232349", "match": "ID:6364232349", "league": "", "pick": "", "pickType": "unknown", "odds": 3.05, "amount": 330.0, "time": "16:43", "date": "2026-05-27T16:43:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6364148553", "match": "ID:6364148553", "league": "", "pick": "", "pickType": "unknown", "odds": 2.0, "amount": 365.0, "time": "16:00", "date": "2026-05-27T16:00:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6364124703", "match": "ID:6364124703", "league": "", "pick": "", "pickType": "unknown", "odds": 2.3, "amount": 376.0, "time": "15:47", "date": "2026-05-27T15:47:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6364118886", "match": "ID:6364118886", "league": "", "pick": "", "pickType": "unknown", "odds": 2.07, "amount": 375.0, "time": "15:44", "date": "2026-05-27T15:44:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6360763698", "match": "ID:6360763698", "league": "", "pick": "", "pickType": "unknown", "odds": 3.05, "amount": 500.0, "time": "00:01", "date": "2026-05-26T00:01:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6360741445", "match": "ID:6360741445", "league": "", "pick": "", "pickType": "unknown", "odds": 2.75, "amount": 400.0, "time": "23:46", "date": "2026-05-25T23:46:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6360740350", "match": "ID:6360740350", "league": "", "pick": "", "pickType": "unknown", "odds": 2.53, "amount": 300.0, "time": "23:45", "date": "2026-05-25T23:45:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6360734594", "match": "ID:6360734594", "league": "", "pick": "", "pickType": "unknown", "odds": 2.27, "amount": 275.0, "time": "23:41", "date": "2026-05-25T23:41:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6358500481", "match": "ID:6358500481", "league": "", "pick": "", "pickType": "unknown", "odds": 2.95, "amount": 500.0, "time": "23:03", "date": "2026-05-24T23:03:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6358498682", "match": "ID:6358498682", "league": "", "pick": "", "pickType": "unknown", "odds": 2.02, "amount": 500.0, "time": "23:02", "date": "2026-05-24T23:02:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6358437855", "match": "ID:6358437855", "league": "", "pick": "", "pickType": "unknown", "odds": 1.93, "amount": 1000.0, "time": "22:35", "date": "2026-05-24T22:35:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6358419931", "match": "ID:6358419931", "league": "", "pick": "", "pickType": "unknown", "odds": 2.75, "amount": 1000.0, "time": "22:26", "date": "2026-05-24T22:26:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6358390474", "match": "ID:6358390474", "league": "", "pick": "", "pickType": "unknown", "odds": 5.2, "amount": 900.0, "time": "22:12", "date": "2026-05-24T22:12:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6358342652", "match": "ID:6358342652", "league": "", "pick": "", "pickType": "unknown", "odds": 3.25, "amount": 2000.0, "time": "21:53", "date": "2026-05-24T21:53:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6358340818", "match": "ID:6358340818", "league": "", "pick": "", "pickType": "unknown", "odds": 3.9, "amount": 1000.0, "time": "21:52", "date": "2026-05-24T21:52:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6358272634", "match": "ID:6358272634", "league": "", "pick": "", "pickType": "unknown", "odds": 2.35, "amount": 2000.0, "time": "21:30", "date": "2026-05-24T21:30:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6358237914", "match": "ID:6358237914", "league": "", "pick": "", "pickType": "unknown", "odds": 4.0, "amount": 1000.0, "time": "21:20", "date": "2026-05-24T21:20:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6358174447", "match": "ID:6358174447", "league": "", "pick": "", "pickType": "unknown", "odds": 3.79, "amount": 500.0, "time": "20:58", "date": "2026-05-24T20:58:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6358125295", "match": "ID:6358125295", "league": "", "pick": "", "pickType": "unknown", "odds": 3.7, "amount": 680.0, "time": "20:41", "date": "2026-05-24T20:41:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6358091130", "match": "ID:6358091130", "league": "", "pick": "", "pickType": "unknown", "odds": 2.53, "amount": 664.0, "time": "20:30", "date": "2026-05-24T20:30:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6358034790", "match": "ID:6358034790", "league": "", "pick": "", "pickType": "unknown", "odds": 1.93, "amount": 1380.0, "time": "20:14", "date": "2026-05-24T20:14:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6357938569", "match": "ID:6357938569", "league": "", "pick": "", "pickType": "unknown", "odds": 2.6, "amount": 1300.0, "time": "19:41", "date": "2026-05-24T19:41:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6357895098", "match": "ID:6357895098", "league": "", "pick": "", "pickType": "unknown", "odds": 1.9, "amount": 2000.0, "time": "19:28", "date": "2026-05-24T19:28:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6357861753", "match": "ID:6357861753", "league": "", "pick": "", "pickType": "unknown", "odds": 3.25, "amount": 1000.0, "time": "19:17", "date": "2026-05-24T19:17:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6357829510", "match": "ID:6357829510", "league": "", "pick": "", "pickType": "unknown", "odds": 4.0, "amount": 600.0, "time": "19:07", "date": "2026-05-24T19:07:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6357792304", "match": "ID:6357792304", "league": "", "pick": "", "pickType": "unknown", "odds": 2.3, "amount": 2000.0, "time": "18:57", "date": "2026-05-24T18:57:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6357713340", "match": "ID:6357713340", "league": "", "pick": "", "pickType": "unknown", "odds": 2.07, "amount": 1500.0, "time": "18:31", "date": "2026-05-24T18:31:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6357600351", "match": "ID:6357600351", "league": "", "pick": "", "pickType": "unknown", "odds": 2.65, "amount": 1500.0, "time": "17:59", "date": "2026-05-24T17:59:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6357515137", "match": "ID:6357515137", "league": "", "pick": "", "pickType": "unknown", "odds": 2.55, "amount": 1000.0, "time": "17:42", "date": "2026-05-24T17:42:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6357400096", "match": "ID:6357400096", "league": "", "pick": "", "pickType": "unknown", "odds": 3.05, "amount": 1000.0, "time": "17:15", "date": "2026-05-24T17:15:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6357347924", "match": "ID:6357347924", "league": "", "pick": "", "pickType": "unknown", "odds": 2.9, "amount": 500.0, "time": "17:03", "date": "2026-05-24T17:03:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6357302651", "match": "ID:6357302651", "league": "", "pick": "", "pickType": "unknown", "odds": 2.99, "amount": 621.0, "time": "16:51", "date": "2026-05-24T16:51:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6357208892", "match": "ID:6357208892", "league": "", "pick": "", "pickType": "unknown", "odds": 2.18, "amount": 950.0, "time": "16:24", "date": "2026-05-24T16:24:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6357141787", "match": "ID:6357141787", "league": "", "pick": "", "pickType": "unknown", "odds": 3.6, "amount": 785.0, "time": "16:06", "date": "2026-05-24T16:06:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6357127283", "match": "ID:6357127283", "league": "", "pick": "", "pickType": "unknown", "odds": 3.1, "amount": 850.0, "time": "16:01", "date": "2026-05-24T16:01:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6357068819", "match": "ID:6357068819", "league": "", "pick": "", "pickType": "unknown", "odds": 2.02, "amount": 790.0, "time": "15:45", "date": "2026-05-24T15:45:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6357061518", "match": "ID:6357061518", "league": "", "pick": "", "pickType": "unknown", "odds": 1.93, "amount": 850.0, "time": "15:43", "date": "2026-05-24T15:43:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6357032295", "match": "ID:6357032295", "league": "", "pick": "", "pickType": "unknown", "odds": 2.85, "amount": 679.0, "time": "15:35", "date": "2026-05-24T15:35:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6357010151", "match": "ID:6357010151", "league": "", "pick": "", "pickType": "unknown", "odds": 1.93, "amount": 870.0, "time": "15:28", "date": "2026-05-24T15:28:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6356906002", "match": "ID:6356906002", "league": "", "pick": "", "pickType": "unknown", "odds": 1.77, "amount": 930.0, "time": "14:58", "date": "2026-05-24T14:58:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6356874764", "match": "ID:6356874764", "league": "", "pick": "", "pickType": "unknown", "odds": 5.0, "amount": 200.0, "time": "14:49", "date": "2026-05-24T14:49:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6352183565", "match": "ID:6352183565", "league": "", "pick": "", "pickType": "unknown", "odds": 2.2, "amount": 900.0, "time": "22:35", "date": "2026-05-22T22:35:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6352157546", "match": "ID:6352157546", "league": "", "pick": "", "pickType": "unknown", "odds": 4.0, "amount": 371.0, "time": "22:23", "date": "2026-05-22T22:23:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6352107143", "match": "ID:6352107143", "league": "", "pick": "", "pickType": "unknown", "odds": 1.75, "amount": 1012.0, "time": "22:00", "date": "2026-05-22T22:00:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6351817748", "match": "ID:6351817748", "league": "", "pick": "", "pickType": "unknown", "odds": 3.05, "amount": 700.0, "time": "20:02", "date": "2026-05-22T20:02:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6351714051", "match": "ID:6351714051", "league": "", "pick": "", "pickType": "unknown", "odds": 2.6, "amount": 400.0, "time": "19:20", "date": "2026-05-22T19:20:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6351678395", "match": "ID:6351678395", "league": "", "pick": "", "pickType": "unknown", "odds": 2.55, "amount": 426.0, "time": "19:05", "date": "2026-05-22T19:05:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6351642511", "match": "ID:6351642511", "league": "", "pick": "", "pickType": "unknown", "odds": 3.7, "amount": 223.0, "time": "18:51", "date": "2026-05-22T18:51:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6351623924", "match": "ID:6351623924", "league": "", "pick": "", "pickType": "unknown", "odds": 2.7, "amount": 342.0, "time": "18:43", "date": "2026-05-22T18:43:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6351599692", "match": "ID:6351599692", "league": "", "pick": "", "pickType": "unknown", "odds": 1.9, "amount": 601.0, "time": "18:32", "date": "2026-05-22T18:32:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6351233545", "match": "ID:6351233545", "league": "", "pick": "", "pickType": "unknown", "odds": 4.0, "amount": 400.0, "time": "15:58", "date": "2026-05-22T15:58:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6351233020", "match": "ID:6351233020", "league": "", "pick": "", "pickType": "unknown", "odds": 5.7, "amount": 100.0, "time": "15:58", "date": "2026-05-22T15:58:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6351204482", "match": "ID:6351204482", "league": "", "pick": "", "pickType": "unknown", "odds": 2.75, "amount": 351.0, "time": "15:44", "date": "2026-05-22T15:44:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6351139997", "match": "ID:6351139997", "league": "", "pick": "", "pickType": "unknown", "odds": 3.9, "amount": 295.0, "time": "15:13", "date": "2026-05-22T15:13:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6350886639", "match": "ID:6350886639", "league": "", "pick": "", "pickType": "unknown", "odds": 1.83, "amount": 500.0, "time": "13:04", "date": "2026-05-22T13:04:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6350871200", "match": "ID:6350871200", "league": "", "pick": "", "pickType": "unknown", "odds": 1.48, "amount": 730.0, "time": "12:55", "date": "2026-05-22T12:55:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6350800742", "match": "ID:6350800742", "league": "", "pick": "", "pickType": "unknown", "odds": 5.7, "amount": 200.0, "time": "12:16", "date": "2026-05-22T12:16:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6350799715", "match": "ID:6350799715", "league": "", "pick": "", "pickType": "unknown", "odds": 2.0, "amount": 465.0, "time": "12:16", "date": "2026-05-22T12:16:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6350767436", "match": "ID:6350767436", "league": "", "pick": "", "pickType": "unknown", "odds": 1.93, "amount": 500.0, "time": "11:55", "date": "2026-05-22T11:55:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6350757674", "match": "ID:6350757674", "league": "", "pick": "", "pickType": "unknown", "odds": 1.93, "amount": 500.0, "time": "11:49", "date": "2026-05-22T11:49:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6350738167", "match": "ID:6350738167", "league": "", "pick": "", "pickType": "unknown", "odds": 2.02, "amount": 500.0, "time": "11:36", "date": "2026-05-22T11:36:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6350734467", "match": "ID:6350734467", "league": "", "pick": "", "pickType": "unknown", "odds": 2.5, "amount": 321.0, "time": "11:34", "date": "2026-05-22T11:34:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6350670193", "match": "ID:6350670193", "league": "", "pick": "", "pickType": "unknown", "odds": 3.8, "amount": 295.0, "time": "10:47", "date": "2026-05-22T10:47:00", "outcome": "win", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}, {"id": "6350647518", "match": "ID:6350647518", "league": "", "pick": "", "pickType": "unknown", "odds": 2.7, "amount": 500.0, "time": "10:28", "date": "2026-05-22T10:28:00", "outcome": "loss", "finalScore": null, "htScore": null, "totalGoals": null, "threshDiff": null}];
+  const LAT=40.7430,LON=30.3950,TZ=3;
+  // Her açılışta tüm verileri sıfırla ve yeniden yükle
+  localStorage.removeItem('semavi_v3');
+  localStorage.removeItem('semavi_v2');
+  localStorage.removeItem('semavi_state');
+  ['semavi_loaded_v7','semavi_loaded_v6','semavi_loaded_v5','semavi_loaded_v4','semavi_loaded_v3'].forEach(k=>localStorage.removeItem(k));
+
+  const processed=RAW.map(c=>{
+    const date=new Date(c.date),jd=toJD(date);
+    const ruler=getChaldean(date,LAT,LON,TZ);
+    const mLon=moonLon(jd),mSign=lonToSign(mLon),phase=moonPhase(jd);
+    const base={Jupiter:68,Venus:68,Sun:62,Mercury:55,Moon:50,Mars:32,Saturn:22};
+    const h=date.getHours(),tb=(h>=13&&h<=16)?8:(h>=20||h<=7)?-5:0;
+    const astroScore=Math.max(5,Math.min(95,Math.round((base[ruler]||50)+tb)));
+    // Tam gezegen pozisyonları hesapla
+    const planets={SUN:{lon:sunLon(jd)},MOON:{lon:mLon},MERCURY:{lon:mercLon(jd)},VENUS:{lon:venLon(jd)},MARS:{lon:marsLon(jd)},JUPITER:{lon:jupLon(jd)},SATURN:{lon:satLon(jd)}};
+    const snapPlanets={};
+    for(const[k,v] of Object.entries(planets)){const s=lonToSign(v.lon);snapPlanets[k]={lon:parseFloat(v.lon.toFixed(4)),sign:s.sign,signIdx:s.signIdx,deg:parseFloat(s.deg),retro:false};}
+    const sky={planets:snapPlanets,aspects:[],moonAspects:[],houses:{asc:0,mc:0,cusps:[]},
+      moonSign:mSign.sign,moonSignDeg:mSign.deg,moonPhase:phase.name||phase,moonPhaseAge:'',moonPhaseScore:0,
+      moonHouse:8,jupHouse:5,moonDig:'Normal',moonDigScore:0,voc:false,
+      hourRuler:ruler,hourNum:0,sunrise:'',sunset:'',retroList:[],astroScore};
+    return{id:Date.now()+Math.random(),match:c.match,league:c.league||'',pick:c.pick,
+      pickType:c.pickType||'',odds:c.odds,amount:c.amount,time:c.time,date:c.date,
+      outcome:c.outcome,finalScore:c.finalScore||null,htScore:c.htScore||null,
+      htGoals:null,ftGoals:null,totalGoals:c.totalGoals!=null?c.totalGoals:null,
+      betMinute:null,liveScore:null,threshDiff:c.threshDiff!=null?c.threshDiff:null,
+      hourRuler:ruler,astroScore,moonSign:mSign.sign,moonPhase:phase.name||phase,
+      voc:false,aspects:[],jupHouse:5,moonHouse:8,moonDig:'Normal',retroList:[],
+      phase:phase.name||phase,timeBlock:`${Math.floor(h/4)*4}:00`,sky};
+  });
+
+  // Mevcut kasa değerini koru
+  let existingKasa=0;
+  try{const prev=localStorage.getItem('semavi_v3');if(prev){const pp=JSON.parse(prev);existingKasa=pp.kasa||0;}}catch(e){}
+  const s={coupons:processed,kasa:existingKasa,apiKey:'',
+    settings:{kasa:true,kombine:true,sameMatch:true,badHour:true,voc:true},
+    location:{city:'Sakarya',lat:40.7430,lon:30.3950,tz:3}};
+  localStorage.setItem('semavi_v3',JSON.stringify(s));
+  console.log('Loaded '+processed.length+' coupons with real astro');
+  // Reload state into memory immediately after seeding
+  loadState();
+  updatePQ();
+  refreshOracle();
+  refreshCouponList();
+})();
+
+function renderOptimalHours(){
+  const el=document.getElementById('optHours');
+  const el2=document.getElementById('avdHours');
+  if(!el)return;
+  const s=state;
+  if(!s||!s.coupons||s.coupons.length===0){el.innerHTML='<div style="padding:12px;color:var(--mt);font-size:12px">Yeterli veri yok</div>';return;}
+  const settled=s.coupons.filter(c=>c.outcome==='win'||c.outcome==='loss');
+  if(settled.length===0)return;
+
+  // Group by hour ruler + hour block
+  const hourGroups={};
+  settled.forEach(c=>{
+    const ruler=c.hourRuler||'?';
+    if(!hourGroups[ruler])hourGroups[ruler]={w:0,l:0};
+    if(c.outcome==='win')hourGroups[ruler].w++;else hourGroups[ruler].l++;
+  });
+
+  const rows=Object.entries(hourGroups)
+    .map(([k,d])=>{const t=d.w+d.l,r=Math.round(d.w/t*100);return{ruler:k,w:d.w,l:d.l,t,r};})
+    .sort((a,b)=>b.r-a.r);
+
+  const optimal=rows.filter(r=>r.r>=55);
+  const avoid=rows.filter(r=>r.r<45);
+
+  function mkRow(r){
+    const rc=r.r>=65?'rg':r.r>=45?'rm':'rb';
+    return`<tr><td>${PLANET_SYM[r.ruler.toUpperCase()]||'★'} ${r.ruler} Saati</td><td style="color:var(--grn)">${r.w}</td><td style="color:var(--red)">${r.l}</td><td class="${rc}"><strong>${r.r}%</strong></td></tr>`;
+  }
+
+  const tbl=(rows,title)=>`<div class="card"><div class="cb" style="padding:8px">
+    <table class="htbl"><thead><tr><th>${title}</th><th>K</th><th>K</th><th>%</th></tr></thead>
+    <tbody>${rows.map(mkRow).join('')}</tbody></table></div></div>`;
+
+  el.innerHTML=optimal.length>0?tbl(optimal,'Gezegen Saati'):'<div style="padding:12px;color:var(--mt);font-size:12px">Henüz optimal saat verisi yok</div>';
+  if(el2)el2.innerHTML=avoid.length>0?tbl(avoid,'Kaçınılacak Saat'):'<div style="padding:12px;color:var(--mt);font-size:12px">Kaçınılacak saat verisi yok</div>';
+}
+
+</script>
+
+</body>
+</html>
